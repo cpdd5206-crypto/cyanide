@@ -19,11 +19,11 @@ static NSString *relative_time(NSTimeInterval timestamp)
 {
     if (timestamp <= 0) return nil;
     NSTimeInterval diff = [[NSDate date] timeIntervalSince1970] - timestamp;
-    if (diff < 60)          return @"Just now";
-    if (diff < 3600)        return [NSString stringWithFormat:@"%ldm ago", (long)(diff / 60)];
-    if (diff < 86400)       return [NSString stringWithFormat:@"%ldh ago", (long)(diff / 3600)];
-    if (diff < 86400 * 2)   return @"Yesterday";
-    if (diff < 86400 * 7)   return [NSString stringWithFormat:@"%ldd ago", (long)(diff / 86400)];
+    if (diff < 60)          return @"刚刚";
+    if (diff < 3600)        return [NSString stringWithFormat:@"%ld 分钟前", (long)(diff / 60)];
+    if (diff < 86400)       return [NSString stringWithFormat:@"%ld 小时前", (long)(diff / 3600)];
+    if (diff < 86400 * 2)   return @"昨天";
+    if (diff < 86400 * 7)   return [NSString stringWithFormat:@"%ld 天前", (long)(diff / 86400)];
     NSDateFormatter *fmt = [[NSDateFormatter alloc] init];
     fmt.dateFormat = @"MMM d";
     return [fmt stringFromDate:[NSDate dateWithTimeIntervalSince1970:timestamp]];
@@ -59,8 +59,8 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = @"Packages";
-    self.navigationItem.title = @"Packages";
+    self.title = @"插件";
+    self.navigationItem.title = @"插件";
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.navigationController.navigationBar.prefersLargeTitles = YES;
     self.searchText = @"";
@@ -78,7 +78,7 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
     self.searchCtl = [[UISearchController alloc] initWithSearchResultsController:nil];
     self.searchCtl.searchResultsUpdater = self;
     self.searchCtl.obscuresBackgroundDuringPresentation = NO;
-    self.searchCtl.searchBar.placeholder = @"Search all tweaks";
+    self.searchCtl.searchBar.placeholder = @"搜索全部插件";
     self.navigationItem.searchController = self.searchCtl;
     self.navigationItem.hidesSearchBarWhenScrolling = NO;
 
@@ -196,8 +196,8 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
 {
     if ([self isSearchActive]) return nil;
-    if (section == PackagesSectionNew) return self.recentPackages.count > 0 ? CYSectionHeaderView(@"Recently Added") : nil;
-    return CYSectionHeaderView(@"All Packages");
+    if (section == PackagesSectionNew) return self.recentPackages.count > 0 ? CYSectionHeaderView(@"最近添加") : nil;
+    return CYSectionHeaderView(@"全部插件");
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
@@ -254,7 +254,7 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
     } else if (hasUpdate && pkg.shortDescription.length > 0) {
         config.secondaryText = [NSString stringWithFormat:@"Update available · %@", pkg.shortDescription];
     } else if (hasUpdate) {
-        config.secondaryText = @"Update available";
+        config.secondaryText = @"有更新可用";
     } else if (time && pkg.shortDescription.length > 0) {
         config.secondaryText = [NSString stringWithFormat:@"%@ · %@", time, pkg.shortDescription];
     } else {
@@ -273,7 +273,7 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
 
     if (unsupported && installed) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = @"INSTALLED";
+        pill.text = @"已安装";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemGreenColor;
         pill.backgroundColor = [UIColor.systemGreenColor colorWithAlphaComponent:0.15];
@@ -289,7 +289,7 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
         cell.accessoryView = pill;
     } else if (unsupported) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = [pkg.category isEqualToString:@"In Development"] ? @"DISABLED" : @"UNSUPPORTED";
+        pill.text = [pkg.category isEqualToString:@"开发中"] ? @"已停用" : @"不支持";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemOrangeColor;
         pill.backgroundColor = [UIColor.systemOrangeColor colorWithAlphaComponent:0.15];
@@ -305,7 +305,7 @@ typedef NS_ENUM(NSInteger, PackagesSection) {
         cell.accessoryView = pill;
     } else if (hasUpdate) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = @"UPDATE";
+        pill.text = @"更新";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemBlueColor;
         pill.backgroundColor = [UIColor.systemBlueColor colorWithAlphaComponent:0.15];
