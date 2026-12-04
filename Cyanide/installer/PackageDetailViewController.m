@@ -100,7 +100,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
                                             message:@"Silencing call-recording disclosure sounds may violate consent, notice, or privacy laws where you live or where the call participants are located. Only use this where you have permission and understand the rules that apply to you.\n\nCyanide modifies CallServices system files and keeps a backup when possible. You can restore the original sounds from this package."
                                      preferredStyle:UIAlertControllerStyleAlert];
 
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消"
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
     [alert addAction:[UIAlertAction actionWithTitle:@"I Understand, Silence"
@@ -205,43 +205,43 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
 {
     if (intent != PackageQueueIntentNone) {
         if (self.package.kind == PackageInstallKindNanoRegistry) {
-            return (intent == PackageQueueIntentInstall) ? @"Cancel Apply" : @"Cancel Remove";
+            return (intent == PackageQueueIntentInstall) ? @"取消应用" : @"取消移除";
         }
         if (self.package.kind == PackageInstallKindCallRecordingSound) {
-            return (intent == PackageQueueIntentInstall) ? @"Cancel Silence" : @"Cancel Restore";
+            return (intent == PackageQueueIntentInstall) ? @"取消静音" : @"取消恢复";
         }
         if (self.package.kind == PackageInstallKindHideHomeBar) {
-            return (intent == PackageQueueIntentInstall) ? @"Cancel Hide" : @"Cancel Restore";
+            return (intent == PackageQueueIntentInstall) ? @"取消隐藏" : @"取消恢复";
         }
-        return (intent == PackageQueueIntentInstall) ? @"Cancel Disable" : @"Cancel Enable";
+        return (intent == PackageQueueIntentInstall) ? @"取消停用" : @"取消启用";
     }
-    if (self.package.kind == PackageInstallKindNanoRegistry) return @"Apply/Remove";
-    if (self.package.kind == PackageInstallKindCallRecordingSound) return @"Silence/Restore";
-    if (self.package.kind == PackageInstallKindHideHomeBar) return self.package.isInstalled ? @"Restore" : @"Hide";
-    return @"Disable/Enable";
+    if (self.package.kind == PackageInstallKindNanoRegistry) return @"应用/移除";
+    if (self.package.kind == PackageInstallKindCallRecordingSound) return @"静音/恢复";
+    if (self.package.kind == PackageInstallKindHideHomeBar) return self.package.isInstalled ? @"恢复" : @"隐藏";
+    return @"停用/启用";
 }
 
 - (NSString *)manualStateText
 {
     PackageQueueIntent intent = [[PackageQueue sharedQueue] intentForPackage:self.package];
     if (self.package.kind == PackageInstallKindNanoRegistry) {
-        if (intent == PackageQueueIntentInstall) return @"Apply Pending";
-        if (intent == PackageQueueIntentUninstall) return @"Remove Pending";
-        return @"Manual Control";
+        if (intent == PackageQueueIntentInstall) return @"待应用";
+        if (intent == PackageQueueIntentUninstall) return @"待移除";
+        return @"手动控制";
     }
     if (self.package.kind == PackageInstallKindCallRecordingSound) {
-        if (intent == PackageQueueIntentInstall) return @"Silence Pending";
-        if (intent == PackageQueueIntentUninstall) return @"Restore Pending";
-        return @"Manual Control";
+        if (intent == PackageQueueIntentInstall) return @"待静音";
+        if (intent == PackageQueueIntentUninstall) return @"待恢复";
+        return @"手动控制";
     }
     if (self.package.kind == PackageInstallKindHideHomeBar) {
-        if (intent == PackageQueueIntentInstall) return @"Hide Pending";
-        if (intent == PackageQueueIntentUninstall) return @"Restore Pending";
-        return self.package.isInstalled ? @"Hidden" : @"Ready";
+        if (intent == PackageQueueIntentInstall) return @"待隐藏";
+        if (intent == PackageQueueIntentUninstall) return @"待恢复";
+        return self.package.isInstalled ? @"已隐藏" : @"就绪";
     }
-    if (intent == PackageQueueIntentInstall) return @"Disable Pending";
-    if (intent == PackageQueueIntentUninstall) return @"Enable Pending";
-    return @"Manual Control";
+    if (intent == PackageQueueIntentInstall) return @"待停用";
+    if (intent == PackageQueueIntentUninstall) return @"待启用";
+    return @"手动控制";
 }
 
 - (NSString *)toggleStateText
@@ -249,8 +249,8 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
     PackageQueueIntent intent = [[PackageQueue sharedQueue] intentForPackage:self.package];
     if ([self isRepoTweakPackage]) {
         BOOL hasUpdate = [self repoTweakHasUpdate];
-        if (intent == PackageQueueIntentInstall) return hasUpdate ? @"Update Pending" : @"Install Pending";
-        if (intent == PackageQueueIntentUninstall) return @"Removal Pending";
+        if (intent == PackageQueueIntentInstall) return hasUpdate ? @"待更新" : @"待安装";
+        if (intent == PackageQueueIntentUninstall) return @"待移除";
         if (hasUpdate) return @"Update Available";
         if (self.package.isInstalled) return @"Installed";
         return @"Available";
@@ -273,7 +273,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
 
 - (NSString *)packageStateText
 {
-    if ([self isDirectToolPackage]) return @"Manual Control";
+    if ([self isDirectToolPackage]) return @"手动控制";
     return [self isManualPackage] ? [self manualStateText] : [self toggleStateText];
 }
 
@@ -317,7 +317,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
 - (NSArray<NSArray<NSString *> *> *)currentInfoRows
 {
     NSMutableArray<NSArray<NSString *> *> *rows = [self.infoRows mutableCopy];
-    [rows addObject:@[@"State", [self packageStateText]]];
+    [rows addObject:@[@"状态", [self packageStateText]]];
     return rows;
 }
 
@@ -569,7 +569,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
     // Status badge (optional)
     UIView *badge = nil;
     if (self.package.isInstallDisabled && !self.package.isInstalled) {
-        badge = [self badgeWithText:@"DISABLED"
+        badge = [self badgeWithText:@"已停用"
                          background:[UIColor.systemRedColor colorWithAlphaComponent:0.16]
                           textColor:UIColor.systemRedColor];
     } else if ([self isDirectToolPackage]) {
@@ -590,7 +590,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
         badge = [self badgeWithText:@"IN DEVELOPMENT"
                          background:[UIColor.systemPurpleColor colorWithAlphaComponent:0.16]
                           textColor:UIColor.systemPurpleColor];
-    } else if ([self.package.category caseInsensitiveCompare:@"Beta"] == NSOrderedSame) {
+    } else if ([self.package.category caseInsensitiveCompare:@"测试版"] == NSOrderedSame) {
         badge = [self badgeWithText:@"BETA"
                          background:[UIColor.systemPurpleColor colorWithAlphaComponent:0.16]
                           textColor:UIColor.systemPurpleColor];
@@ -599,7 +599,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
                          background:[UIColor.systemRedColor colorWithAlphaComponent:0.16]
                           textColor:UIColor.systemRedColor];
     } else if (self.package.isInstallDisabled) {
-        badge = [self badgeWithText:@"DISABLED"
+        badge = [self badgeWithText:@"已停用"
                          background:[UIColor.systemRedColor colorWithAlphaComponent:0.16]
                           textColor:UIColor.systemRedColor];
     }
@@ -686,7 +686,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
     UIBarButtonItemStyle style = UIBarButtonItemStylePlain;
     UIColor *tint = nil;
     if (self.package.isInstallDisabled && !installed && intent == PackageQueueIntentNone) {
-        title = @"Disabled";
+        title = @"已停用";
         tint = UIColor.secondaryLabelColor;
     } else if (directTool) {
         title = @"Open Controls";
@@ -699,7 +699,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
             : self.view.tintColor;
         if (intent == PackageQueueIntentNone) style = UIBarButtonItemStyleDone;
     } else if (intent != PackageQueueIntentNone) {
-        title = @"Cancel";
+        title = @"取消";
         tint = UIColor.secondaryLabelColor;
     } else if (installed && [self isLiveWPPackage] && [self hasSettingsBundle]) {
         title = @"Change Video";
@@ -710,16 +710,16 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
         tint = self.view.tintColor;
         style = UIBarButtonItemStyleDone;
     } else if (installed && [self isRepoTweakPackage]) {
-        title = @"Remove";
+        title = @"移除";
         tint = UIColor.systemRedColor;
     } else if (installed) {
-        title = @"Deactivate";
+        title = @"停用";
         tint = UIColor.systemRedColor;
     } else if (self.package.creatorOnly) {
-        title = @"In Development";
+        title = @"开发中";
         tint = UIColor.secondaryLabelColor;
     } else if (self.package.isInstallDisabled) {
-        title = @"Disabled";
+        title = @"已停用";
         tint = UIColor.secondaryLabelColor;
     } else if ([self needsThemeBeforeInstall]) {
         title = @"Select Theme";
@@ -728,10 +728,10 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
         title = @"Select Video";
         style = UIBarButtonItemStyleDone;
     } else if ([self isRepoTweakPackage]) {
-        title = @"Install";
+        title = @"安装";
         style = UIBarButtonItemStyleDone;
     } else {
-        title = @"Activate";
+        title = @"激活";
         style = UIBarButtonItemStyleDone;
     }
 
@@ -823,7 +823,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
                                            handler:^(UIAlertAction *_) {
         [self navigateToSettingsSection];
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消"
                                              style:UIAlertActionStyleCancel
                                            handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
@@ -849,7 +849,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
         log_user("[INSTALLER] Pending activation: %s\n", self.package.name.UTF8String);
         [[PackageQueue sharedQueue] toggleForPackage:self.package];
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消"
                                              style:UIAlertActionStyleCancel
                                            handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
@@ -997,9 +997,9 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
 {
     switch ([self sectionAtIndex:section]) {
         case PackageDetailSectionKnownIssues:  return @"Known Issues";
-        case PackageDetailSectionAction:       return @"Configure";
-        case PackageDetailSectionSettings:     return @"Current Settings";
-        case PackageDetailSectionRepoOptions:  return @"Options";
+        case PackageDetailSectionAction:       return @"配置";
+        case PackageDetailSectionSettings:     return @"当前设置";
+        case PackageDetailSectionRepoOptions:  return @"选项";
         default: return nil;
     }
 }
@@ -1018,7 +1018,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     if ([self sectionAtIndex:section] == PackageDetailSectionAction) {
-        return @"Settings can be changed before or after activation.";
+        return @"设置可在激活前后更改。";
     }
     if ([self sectionAtIndex:section] == PackageDetailSectionRepoOptions) {
         return self.package.repoTweakUsesQuickLoader
@@ -1159,7 +1159,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
             cell.textLabel.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightMedium];
             cell.detailTextLabel.text = value;
             cell.detailTextLabel.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightRegular];
-            cell.detailTextLabel.textColor = [label isEqualToString:@"State"]
+            cell.detailTextLabel.textColor = [label isEqualToString:@"状态"]
                 ? [self packageStateColor]
                 : [UIColor.labelColor colorWithAlphaComponent:0.55];
             cell.detailTextLabel.lineBreakMode = NSLineBreakByTruncatingMiddle;
@@ -1172,7 +1172,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
                 UILabel *note = [[UILabel alloc] init];
                 note.translatesAutoresizingMaskIntoConstraints = NO;
                 note.numberOfLines = 0;
-                note.text = @"Only install scripts from sources you trust.";
+                note.text = @"只安装来自可信源的脚本。";
                 note.font = [UIFont systemFontOfSize:13.0 weight:UIFontWeightMedium];
                 note.textColor = [UIColor.labelColor colorWithAlphaComponent:0.35];
                 [cell.contentView addSubview:note];
@@ -1254,8 +1254,8 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
             cell.textLabel.textColor = self.view.tintColor;
             cell.textLabel.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightSemibold];
             cell.detailTextLabel.text = [self isDirectToolPackage]
-                ? @"Choose a target and run actions directly"
-                : @"Adjust options in the Settings tab";
+                ? @"选择目标并直接运行操作"
+                : @"在设置标签页调整选项";
             cell.detailTextLabel.textColor = UIColor.secondaryLabelColor;
             cell.imageView.image = [UIImage systemImageNamed:@"slider.horizontal.3"];
             cell.imageView.tintColor = self.view.tintColor;
@@ -1283,7 +1283,7 @@ typedef NS_ENUM(NSInteger, PackageDetailSection) {
     UINavigationController *settingsNav = nil;
     for (NSUInteger i = 0; i < tab.viewControllers.count; i++) {
         UIViewController *vc = tab.viewControllers[i];
-        if ([vc.tabBarItem.title isEqualToString:@"Settings"]) {
+        if ([vc.tabBarItem.title isEqualToString:@"设置"]) {
             settingsIndex = i;
             if ([vc isKindOfClass:UINavigationController.class]) {
                 settingsNav = (UINavigationController *)vc;
