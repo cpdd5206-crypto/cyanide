@@ -143,15 +143,15 @@ static NSString *category_icon(NSString *cat)
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         map = @{
-            @"Status Bar":          @"chart.bar.fill",
-            @"Home Screen":         @"square.grid.3x3.fill",
-            @"Theming":             @"paintbrush.fill",
-            @"SpringBoard":         @"sparkle",
-            @"System":              @"gear",
-            @"Beta":                @"exclamationmark.triangle.fill",
-            @"Experimental":        @"flask.fill",
-            @"In Development":      @"hammer.fill",
-            @"JavaScript Tweaks":   @"bolt.fill",
+            @"状态栏":          @"chart.bar.fill",
+            @"主屏幕":         @"square.grid.3x3.fill",
+            @"主题":             @"paintbrush.fill",
+            @"桌面":         @"sparkle",
+            @"系统":              @"gear",
+            @"测试版":                @"exclamationmark.triangle.fill",
+            @"实验性":        @"flask.fill",
+            @"开发中":      @"hammer.fill",
+            @"JS 插件":   @"bolt.fill",
         };
     });
     return map[cat] ?: @"shippingbox.fill";
@@ -163,15 +163,15 @@ static UIColor *category_color(NSString *cat)
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         map = @{
-            @"Status Bar":          UIColor.systemTealColor,
-            @"Home Screen":         UIColor.systemBlueColor,
-            @"Theming":             UIColor.systemPinkColor,
-            @"SpringBoard":         UIColor.systemCyanColor,
-            @"System":              UIColor.systemGrayColor,
-            @"Beta":                UIColor.systemPurpleColor,
-            @"Experimental":        UIColor.systemRedColor,
-            @"In Development":      UIColor.systemPurpleColor,
-            @"JavaScript Tweaks":   UIColor.systemOrangeColor,
+            @"状态栏":          UIColor.systemTealColor,
+            @"主屏幕":         UIColor.systemBlueColor,
+            @"主题":             UIColor.systemPinkColor,
+            @"桌面":         UIColor.systemCyanColor,
+            @"系统":              UIColor.systemGrayColor,
+            @"测试版":                UIColor.systemPurpleColor,
+            @"实验性":        UIColor.systemRedColor,
+            @"开发中":      UIColor.systemPurpleColor,
+            @"JS 插件":   UIColor.systemOrangeColor,
         };
     });
     return map[cat] ?: UIColor.secondaryLabelColor;
@@ -259,7 +259,7 @@ static UIColor *category_color(NSString *cat)
 
     if (installed && unsupportedReason.length > 0) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = @"INSTALLED";
+        pill.text = @"已安装";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemGreenColor;
         pill.backgroundColor = [UIColor.systemGreenColor colorWithAlphaComponent:0.15];
@@ -275,7 +275,7 @@ static UIColor *category_color(NSString *cat)
         cell.accessoryView = pill;
     } else if (unsupportedReason.length > 0) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = @"UNSUPPORTED";
+        pill.text = @"不支持";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemOrangeColor;
         pill.backgroundColor = [UIColor.systemOrangeColor colorWithAlphaComponent:0.15];
@@ -291,7 +291,7 @@ static UIColor *category_color(NSString *cat)
         cell.accessoryView = pill;
     } else if (sources_tweak_has_update(self.repoURL, tweak)) {
         UILabel *pill = [[UILabel alloc] init];
-        pill.text = @"UPDATE";
+        pill.text = @"更新";
         pill.font = [UIFont systemFontOfSize:11.0 weight:UIFontWeightHeavy];
         pill.textColor = UIColor.systemBlueColor;
         pill.backgroundColor = [UIColor.systemBlueColor colorWithAlphaComponent:0.15];
@@ -336,8 +336,8 @@ static UIColor *category_color(NSString *cat)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = @"Sources";
-    self.navigationItem.title = @"Sources";
+    self.title = @"源";
+    self.navigationItem.title = @"源";
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.navigationController.navigationBar.prefersLargeTitles = YES;
     self.tableView.rowHeight = UITableViewAutomaticDimension;
@@ -380,7 +380,7 @@ static UIColor *category_color(NSString *cat)
     if (!tab) return;
     for (NSUInteger i = 0; i < tab.viewControllers.count; i++) {
         UIViewController *vc = tab.viewControllers[i];
-        if ([vc.tabBarItem.title isEqualToString:@"Settings"]) {
+        if ([vc.tabBarItem.title isEqualToString:@"设置"]) {
             UINavigationController *nav = [vc isKindOfClass:UINavigationController.class] ? (UINavigationController *)vc : nil;
             if (!nav) return;
             [nav popToRootViewControllerAnimated:NO];
@@ -536,7 +536,7 @@ static UIColor *category_color(NSString *cat)
             if (!success) [self presentError:message ?: @"Could not refresh that source."];
         });
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -625,9 +625,9 @@ static UIColor *category_color(NSString *cat)
     config.imageProperties.reservedLayoutSize = CGSizeMake(32.0, 32.0);
     config.imageProperties.maximumSize = CGSizeMake(32.0, 32.0);
     config.imageToTextPadding = 12.0;
-    config.text = @"Open QuickLoader";
+    config.text = @"打开 QuickLoader";
     config.textProperties.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightSemibold];
-    config.secondaryText = @"Run a local .js tweak file";
+    config.secondaryText = @"运行本地 .js 插件文件";
     config.secondaryTextProperties.font = [UIFont systemFontOfSize:14.0 weight:UIFontWeightRegular];
     config.secondaryTextProperties.color = [UIColor.labelColor colorWithAlphaComponent:0.55];
     config.textToSecondaryTextVerticalPadding = 2.0;
