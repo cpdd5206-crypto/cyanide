@@ -57,7 +57,7 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = self.categoryName ?: @"Packages";
+    self.title = self.categoryName ?: @"插件";
     self.searchText = @"";
 
     [self refreshPackages];
@@ -155,7 +155,7 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
 {
     (void)tableView;
     (void)section;
-    if ([self.categoryName isEqualToString:@"In Development"]) {
+    if ([self.categoryName isEqualToString:@"开发中"]) {
         return @"These tweaks are visible for continuity only. Installing is disabled because they do not work yet; the unfinished app/source paths remain for anyone who wants to pick them up.";
     }
     return nil;
@@ -212,7 +212,7 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
 {
     PackageQueueIntent intent = [[PackageQueue sharedQueue] intentForPackage:pkg];
     if (pkg.isInstallDisabled && !pkg.isInstalled) {
-        return [self pillWithText:@"DISABLED" background:[[UIColor systemRedColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemRedColor];
+        return [self pillWithText:@"已停用" background:[[UIColor systemRedColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemRedColor];
     }
     if (pkg.kind == PackageInstallKindDirectTool ||
         ((pkg.kind == PackageInstallKindOTA || pkg.kind == PackageInstallKindNanoRegistry ||
@@ -231,9 +231,9 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
             return [self pillWithText:t background:[self.view.tintColor colorWithAlphaComponent:0.18] textColor:self.view.tintColor];
         }
         if (pkg.isInstalled)
-            return [self pillWithText:@"INSTALLED" background:[UIColor colorWithRed:0.16 green:0.55 blue:0.32 alpha:0.18] textColor:UIColor.systemGreenColor];
+            return [self pillWithText:@"已安装" background:[UIColor colorWithRed:0.16 green:0.55 blue:0.32 alpha:0.18] textColor:UIColor.systemGreenColor];
         if (pkg.isInstallDisabled) {
-            NSString *label = [pkg.installDisabledReason containsString:@"Refresh"] ? @"REFRESH" : @"DISABLED";
+            NSString *label = [pkg.installDisabledReason containsString:@"Refresh"] ? @"REFRESH" : @"已停用";
             return [self pillWithText:label background:[[UIColor systemOrangeColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemOrangeColor];
         }
     }
@@ -242,14 +242,14 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
         return [self pillWithText:t background:[self.view.tintColor colorWithAlphaComponent:0.18] textColor:self.view.tintColor];
     }
     if (pkg.isInstalled)
-        return [self pillWithText:@"INSTALLED" background:[UIColor colorWithRed:0.16 green:0.55 blue:0.32 alpha:0.18] textColor:UIColor.systemGreenColor];
+        return [self pillWithText:@"已安装" background:[UIColor colorWithRed:0.16 green:0.55 blue:0.32 alpha:0.18] textColor:UIColor.systemGreenColor];
     if (pkg.isInstallDisabled)
-        return [self pillWithText:@"DISABLED" background:[[UIColor systemRedColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemRedColor];
+        return [self pillWithText:@"已停用" background:[[UIColor systemRedColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemRedColor];
     if (pkg.creatorOnly)
         return [self pillWithText:@"IN DEV" background:[[UIColor systemPurpleColor] colorWithAlphaComponent:0.16] textColor:UIColor.systemPurpleColor];
     if (pkg.experimental)
         return [self pillWithText:@"EXPERIMENTAL" background:[[UIColor systemRedColor] colorWithAlphaComponent:0.18] textColor:UIColor.systemRedColor];
-    if ([pkg.category caseInsensitiveCompare:@"Beta"] == NSOrderedSame)
+    if ([pkg.category caseInsensitiveCompare:@"测试版"] == NSOrderedSame)
         return [self pillWithText:@"BETA" background:[[UIColor systemPurpleColor] colorWithAlphaComponent:0.18] textColor:UIColor.systemPurpleColor];
     return nil;
 }
@@ -307,20 +307,20 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
     UIColor *color;
     NSString *symbol;
     if (intent != PackageQueueIntentNone) {
-        title = @"Cancel"; color = UIColor.systemGrayColor; symbol = @"xmark.circle";
+        title = @"取消"; color = UIColor.systemGrayColor; symbol = @"xmark.circle";
     } else if (pkg.kind == PackageInstallKindHideHomeBar) {
-        title = pkg.isInstalled ? @"Restore" : @"Hide";
+        title = pkg.isInstalled ? @"恢复" : @"隐藏";
         color = pkg.isInstalled ? UIColor.systemRedColor : self.view.tintColor;
         symbol = pkg.isInstalled ? @"arrow.clockwise" : @"line.3.horizontal";
     } else if (pkg.isInstalled) {
-        title = (pkg.kind == PackageInstallKindRepoTweak) ? @"Remove" : @"Deactivate";
+        title = (pkg.kind == PackageInstallKindRepoTweak) ? @"移除" : @"停用";
         color = UIColor.systemRedColor; symbol = @"power";
     } else if ([self packageNeedsThemeBeforeInstall:pkg]) {
         title = @"Select Theme"; color = self.view.tintColor; symbol = @"paintpalette";
     } else if ([self packageNeedsLiveWPVideoBeforeInstall:pkg]) {
         title = @"Select Video"; color = self.view.tintColor; symbol = @"photo.badge.plus";
     } else {
-        title = (pkg.kind == PackageInstallKindRepoTweak) ? @"Install" : @"Activate";
+        title = (pkg.kind == PackageInstallKindRepoTweak) ? @"安装" : @"激活";
         color = self.view.tintColor; symbol = @"play.circle";
     }
 
@@ -348,7 +348,7 @@ static NSString * const kCatPkgCellID = @"CatPkgCell";
     UINavigationController *settingsNav = nil;
     for (NSUInteger i = 0; i < tab.viewControllers.count; i++) {
         UIViewController *vc = tab.viewControllers[i];
-        if ([vc.tabBarItem.title isEqualToString:@"Settings"]) {
+        if ([vc.tabBarItem.title isEqualToString:@"设置"]) {
             settingsIndex = i;
             if ([vc isKindOfClass:UINavigationController.class]) settingsNav = (UINavigationController *)vc;
             break;
