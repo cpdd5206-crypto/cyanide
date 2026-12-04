@@ -7862,12 +7862,12 @@ typedef NS_ENUM(NSInteger, SettingsSection) {
     SectionLiveWP,
     SectionLocationSim,
     SectionGravityLite,
-    SectionVivoStyle,
     SectionAppSwitcherGrid,
     SectionIPADecryptor,
     SectionFastLockXLite,
     SectionQuickLoader,
     SectionRepoTweaks,
+    SectionVivoStyle,
     SectionCount,
 };
 
