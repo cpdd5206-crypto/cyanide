@@ -37,7 +37,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = @"Queue";
+    self.title = @"队列";
     self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
 
     self.tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStyleInsetGrouped];
@@ -98,7 +98,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
     container.backgroundColor = UIColor.systemGroupedBackgroundColor;
 
     UIButtonConfiguration *confirmCfg = [UIButtonConfiguration filledButtonConfiguration];
-    confirmCfg.title = @"Confirm";
+    confirmCfg.title = @"确认";
     confirmCfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     confirmCfg.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey,id> *(NSDictionary<NSAttributedStringKey,id> *incoming) {
         NSMutableDictionary *attrs = [incoming mutableCopy];
@@ -112,7 +112,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
     [container addSubview:self.confirmButton];
 
     UIButtonConfiguration *clearCfg = [UIButtonConfiguration plainButtonConfiguration];
-    clearCfg.title = @"Clear Queue";
+    clearCfg.title = @"清空队列";
     clearCfg.baseForegroundColor = UIColor.systemRedColor;
     clearCfg.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey,id> *(NSDictionary<NSAttributedStringKey,id> *incoming) {
         NSMutableDictionary *attrs = [incoming mutableCopy];
@@ -154,7 +154,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
     } else if (count > 1) {
         confirmTitle = [NSString stringWithFormat:@"Confirm %ld Changes", (long)count];
     } else {
-        confirmTitle = @"Confirm";
+        confirmTitle = @"确认";
     }
     UIButtonConfiguration *cfg = self.confirmButton.configuration;
     cfg.title = confirmTitle;
@@ -186,7 +186,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
 
     UILabel *title = [[UILabel alloc] init];
     title.translatesAutoresizingMaskIntoConstraints = NO;
-    title.text = @"Hide Home Bar must run alone";
+    title.text = @"隐藏主屏幕条必须单独运行";
     title.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightBold];
     title.textColor = UIColor.labelColor;
     [card addSubview:title];
@@ -326,22 +326,22 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
     NSString *label;
     switch ((QueueReviewSection)section) {
         case QueueReviewSectionInstall:
-            if (allSameKind && commonKind == PackageInstallKindOTA) label = @"Disable";
-            else if (allSameKind && commonKind == PackageInstallKindNanoRegistry) label = @"Apply";
-            else if (allSameKind && commonKind == PackageInstallKindCallRecordingSound) label = @"Silence";
-            else if (allSameKind && commonKind == PackageInstallKindHideHomeBar) label = @"Hide";
-            else if (allSameKind && commonKind == PackageInstallKindRepoTweak) label = @"Install";
-            else label = @"Activate";
+            if (allSameKind && commonKind == PackageInstallKindOTA) label = @"停用";
+            else if (allSameKind && commonKind == PackageInstallKindNanoRegistry) label = @"应用";
+            else if (allSameKind && commonKind == PackageInstallKindCallRecordingSound) label = @"静音";
+            else if (allSameKind && commonKind == PackageInstallKindHideHomeBar) label = @"隐藏";
+            else if (allSameKind && commonKind == PackageInstallKindRepoTweak) label = @"安装";
+            else label = @"激活";
             break;
         case QueueReviewSectionUninstall:
-            if (allSameKind && commonKind == PackageInstallKindOTA) label = @"Enable";
-            else if (allSameKind && commonKind == PackageInstallKindNanoRegistry) label = @"Remove";
-            else if (allSameKind && commonKind == PackageInstallKindCallRecordingSound) label = @"Restore";
-            else if (allSameKind && commonKind == PackageInstallKindHideHomeBar) label = @"Restore";
-            else if (allSameKind && commonKind == PackageInstallKindRepoTweak) label = @"Remove";
-            else label = @"Deactivate";
+            if (allSameKind && commonKind == PackageInstallKindOTA) label = @"启用";
+            else if (allSameKind && commonKind == PackageInstallKindNanoRegistry) label = @"移除";
+            else if (allSameKind && commonKind == PackageInstallKindCallRecordingSound) label = @"恢复";
+            else if (allSameKind && commonKind == PackageInstallKindHideHomeBar) label = @"恢复";
+            else if (allSameKind && commonKind == PackageInstallKindRepoTweak) label = @"移除";
+            else label = @"停用";
             break;
-        case QueueReviewSectionReApply: label = @"Already Active"; break;
+        case QueueReviewSectionReApply: label = @"已激活"; break;
         default: return nil;
     }
     return [NSString stringWithFormat:@"%@  ·  %ld", label, (long)list.count];
@@ -380,9 +380,9 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
     }
     NSArray<Package *> *packages = [self packagesForSection:indexPath.section];
     if (indexPath.row >= (NSInteger)packages.count) {
-        cell.textLabel.text = @"No longer pending";
+        cell.textLabel.text = @"不再待处理";
         cell.textLabel.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightRegular];
-        cell.detailTextLabel.text = @"This queue row was already applied or cleared.";
+        cell.detailTextLabel.text = @"该队列行已应用或已清除。";
         cell.detailTextLabel.textColor = UIColor.secondaryLabelColor;
         cell.detailTextLabel.font = [UIFont systemFontOfSize:12.0];
         cell.imageView.image = [UIImage systemImageNamed:@"checkmark.circle"];
@@ -409,15 +409,15 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
         case QueueReviewSectionInstall:
             switch (pkg.kind) {
                 case PackageInstallKindOTA:
-                    cell.detailTextLabel.text = @"Pending OTA disable";
+                    cell.detailTextLabel.text = @"待停用 OTA";
                     cell.detailTextLabel.textColor = UIColor.systemOrangeColor;
                     break;
                 case PackageInstallKindNanoRegistry:
-                    cell.detailTextLabel.text = @"Pending override apply";
+                    cell.detailTextLabel.text = @"待应用覆盖";
                     cell.detailTextLabel.textColor = self.view.tintColor;
                     break;
                 case PackageInstallKindCallRecordingSound:
-                    cell.detailTextLabel.text = @"Pending sound silence";
+                    cell.detailTextLabel.text = @"待静音声音";
                     cell.detailTextLabel.textColor = UIColor.systemOrangeColor;
                     break;
                 case PackageInstallKindHideHomeBar:
@@ -425,11 +425,11 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
                     cell.detailTextLabel.textColor = UIColor.systemOrangeColor;
                     break;
                 case PackageInstallKindRepoTweak:
-                    cell.detailTextLabel.text = @"Install pending";
+                    cell.detailTextLabel.text = @"待安装";
                     cell.detailTextLabel.textColor = UIColor.systemGreenColor;
                     break;
                 default:
-                    cell.detailTextLabel.text = @"Activation pending";
+                    cell.detailTextLabel.text = @"待激活";
                     cell.detailTextLabel.textColor = UIColor.systemGreenColor;
                     break;
             }
@@ -437,11 +437,11 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
         case QueueReviewSectionUninstall:
             switch (pkg.kind) {
                 case PackageInstallKindOTA:
-                    cell.detailTextLabel.text = @"Pending OTA enable";
+                    cell.detailTextLabel.text = @"待启用 OTA";
                     cell.detailTextLabel.textColor = UIColor.systemGreenColor;
                     break;
                 case PackageInstallKindNanoRegistry:
-                    cell.detailTextLabel.text = @"Pending override remove";
+                    cell.detailTextLabel.text = @"待移除覆盖";
                     cell.detailTextLabel.textColor = UIColor.systemRedColor;
                     break;
                 case PackageInstallKindCallRecordingSound:
@@ -493,7 +493,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
 
     Package *pkg = packages[indexPath.row];
     UIContextualAction *remove = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive
-                                                                         title:@"Remove"
+                                                                         title:@"移除"
                                                                        handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
         [[PackageQueue sharedQueue] removePackage:pkg];
         completionHandler(YES);
@@ -550,7 +550,7 @@ static BOOL QueuePackageIsHideHomeBar(Package *pkg)
         UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Clear Queue?"
                                                                 message:@"Discard all pending activation / deactivation changes."
                                                          preferredStyle:UIAlertControllerStyleAlert];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Clear" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *_) {
         [[PackageQueue sharedQueue] clear];
     }]];
