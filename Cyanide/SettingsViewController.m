@@ -619,7 +619,7 @@ static NSArray<NSDictionary *> *settings_repotweaks_tweaks_for_url(NSString *rep
             });
         }
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -654,7 +654,7 @@ static NSArray<NSDictionary *> *settings_repotweaks_tweaks_for_url(NSString *rep
 // Native tweak sections
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 2; }
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    return CYSectionHeaderView(section == 0 ? @"Sources" : @"All Tweaks");
+    return CYSectionHeaderView(section == 0 ? @"源" : @"全部插件");
 }
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section { return 46.0; }
 
@@ -3123,13 +3123,13 @@ static NSString *settings_nicebar_slot_name(NSInteger slot)
 static NSString *settings_nicebar_kind_name(NSInteger kind)
 {
     switch ((NiceBarLiteContentKind)kind) {
-        case NiceBarLiteContentOff: return @"Off";
+        case NiceBarLiteContentOff: return @"关";
         case NiceBarLiteContentCustomText: return @"Custom Text";
-        case NiceBarLiteContentSystem: return @"System";
+        case NiceBarLiteContentSystem: return @"系统";
         case NiceBarLiteContentTimeFormat: return @"Date / Time";
         case NiceBarLiteContentWeather: return @"Weather";
     }
-    return @"Off";
+    return @"关";
 }
 
 static NSString *settings_nicebar_system_name(NSInteger item)
@@ -3147,7 +3147,7 @@ static NSString *settings_nicebar_system_name(NSInteger item)
         case NiceBarLiteSystemFreeDisk: return @"Free Disk";
         case NiceBarLiteSystemThermalState: return @"Thermal State";
     }
-    return @"System";
+    return @"系统";
 }
 
 static BOOL settings_nicebar_has_weather_slots(NSUserDefaults *d)
@@ -7521,7 +7521,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
                             log_user("[WARN] VivoStyle did not start cleanly.\n");
                             cyanide_upload_log_milestone(@"vivostyle-warning");
                             runHadBlockingFailure = YES;
-                            runCompletionMessage = @"VivoStyle did not start cleanly.";
+                            runCompletionMessage = @"VivoStyle 未能正常启动。";
                         }
                     } else if (!vivoStyleEnabled) {
                         settings_stop_vivostyle_motion();
@@ -8298,27 +8298,27 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     if (self.qlStandalone) {
         if (filename) {
             [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-run-now",
-                               @"title": @"Run Tweak", @"style": @"prominent" }];
+                               @"title": @"运行插件", @"style": @"prominent" }];
         }
     } else {
         if (filename && !enabled) {
             [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-apply-dynamic",
-                               @"title": @"Activate Tweak", @"style": @"prominent" }];
+                               @"title": @"激活插件", @"style": @"prominent" }];
         } else if (filename && enabled && !applied) {
             [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-apply-dynamic",
-                               @"title": @"Queued — Run Apply Tweaks" }];
+                               @"title": @"已排队 — 运行应用插件" }];
         } else if (filename && enabled) {
             [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-apply-dynamic",
-                               @"title": @"Re-run Tweak" }];
+                               @"title": @"重新运行" }];
         }
     }
 
-    [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-run-js", @"title": @"Select .js File" }];
-    [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-open-sources", @"title": @"Browse Sources" }];
+    [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-run-js", @"title": @"选择 .js 文件" }];
+    [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-open-sources", @"title": @"浏览源" }];
 
     if (filename) {
         [rows addObject:@{ @"kind": @"button", @"action": @"quickloader-clear",
-                           @"title": @"Clear Loaded Tweak", @"destructive": @YES }];
+                           @"title": @"清除已加载插件", @"destructive": @YES }];
     }
 
     return rows;
@@ -8352,7 +8352,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = self.detailMode ? (self.bundleTitle ?: @"Settings") : @"Settings";
+    self.title = self.detailMode ? (self.bundleTitle ?: @"设置") : @"设置";
     self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentAlways;
     self.tableView.rowHeight                      = UITableViewAutomaticDimension;
     self.tableView.estimatedRowHeight             = 44.0;
@@ -8402,7 +8402,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         alertControllerWithTitle:@"Respring?"
                          message:@"SpringBoard will restart. Any unsaved live state will be reset."
                   preferredStyle:UIAlertControllerStyleAlert];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消"
                                            style:UIAlertActionStyleCancel
                                          handler:nil]];
     __weak typeof(self) weakSelf = self;
@@ -8468,7 +8468,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSUInteger installerIdx = NSNotFound;
     for (NSUInteger i = 0; i < tab.viewControllers.count; i++) {
         UIViewController *vc = tab.viewControllers[i];
-        if ([vc.tabBarItem.title isEqualToString:@"Packages"] ||
+        if ([vc.tabBarItem.title isEqualToString:@"插件"] ||
             [vc.tabBarItem.title isEqualToString:@"Installer"]) {
             installerIdx = i;
             break;
@@ -8616,10 +8616,10 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 - (NSArray<NSDictionary *> *)launchRows
 {
     return @[
-        @{ @"key": kSettingsAutoRunKexploit,    @"title": @"Auto-run kexploit on launch" },
-        @{ @"key": kSettingsRunSandboxEscape,   @"title": @"Sandbox escape (escape_sbx_demo2)" },
-        @{ @"key": kSettingsKeepAlive,          @"title": @"Keep app alive in background",
-           @"subtitle": @"Required for app-driven live tweaks to persist while minimized, including StatBar receiving fresh live data." },
+        @{ @"key": kSettingsAutoRunKexploit,    @"title": @"启动时自动运行内核漏洞利用" },
+        @{ @"key": kSettingsRunSandboxEscape,   @"title": @"沙盒逃逸（escape_sbx_demo2）" },
+        @{ @"key": kSettingsKeepAlive,          @"title": @"后台保活",
+           @"subtitle": @"应用驱动的实时插件在最小化后保持运行所需，包括 StatBar 接收新的实时数据。" },
     ];
 }
 
@@ -8630,26 +8630,26 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 - (NSArray<NSDictionary *> *)sbcRows
 {
     return @[
-        @{ @"kind": @"stepper", @"key": kSettingsSBCDockIcons,  @"title": @"Dock icons", @"min": @4, @"max": @7, @"default": @(kSBCDefaultDockIcons) },
-        @{ @"kind": @"stepper", @"key": kSettingsSBCCols,       @"title": @"Home columns", @"min": @3, @"max": @7, @"default": @(kSBCDefaultCols) },
-        @{ @"kind": @"stepper", @"key": kSettingsSBCRows,       @"title": @"Home rows", @"min": @4, @"max": @8, @"default": @(kSBCDefaultRows) },
-        @{ @"kind": @"toggle",  @"key": kSettingsSBCHideLabels, @"title": @"Hide icon labels" },
-        @{ @"kind": @"button",  @"title": @"Reset to Defaults" },
+        @{ @"kind": @"stepper", @"key": kSettingsSBCDockIcons,  @"title": @"程序坞图标数", @"min": @4, @"max": @7, @"default": @(kSBCDefaultDockIcons) },
+        @{ @"kind": @"stepper", @"key": kSettingsSBCCols,       @"title": @"主屏列数", @"min": @3, @"max": @7, @"default": @(kSBCDefaultCols) },
+        @{ @"kind": @"stepper", @"key": kSettingsSBCRows,       @"title": @"主屏行数", @"min": @4, @"max": @8, @"default": @(kSBCDefaultRows) },
+        @{ @"kind": @"toggle",  @"key": kSettingsSBCHideLabels, @"title": @"隐藏图标标签" },
+        @{ @"kind": @"button",  @"title": @"恢复默认设置" },
     ];
 }
 
 - (NSArray<NSDictionary *> *)powercuffRows
 {
     return @[
-        @{ @"kind": @"segmented", @"key": kSettingsPowercuffLevel,   @"title": @"Level" },
+        @{ @"kind": @"segmented", @"key": kSettingsPowercuffLevel,   @"title": @"级别" },
     ];
 }
 
 - (NSArray<NSDictionary *> *)otaRows
 {
     return @[
-        @{ @"kind": @"button", @"title": @"Disable OTA Updates" },
-        @{ @"kind": @"button", @"title": @"Enable OTA Updates" },
+        @{ @"kind": @"button", @"title": @"停用 OTA 更新" },
+        @{ @"kind": @"button", @"title": @"启用 OTA 更新" },
     ];
 }
 
@@ -8658,50 +8658,50 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"stepper",
            @"key": kSettingsNanoMaxPairing,
-           @"title": @"watchOS Pairing Limit",
-           @"subtitle": @"Highest watchOS pairing generation this iPhone will accept. 99 raises the phone-side ceiling for newer watchOS releases.",
+           @"title": @"watchOS 配对上限",
+           @"subtitle": @"此 iPhone 会接受的最高 watchOS 配对代次。99 会提高新版 watchOS 的手机侧上限。",
            @"min": @(kNanoUIRowMin),
            @"max": @(kNanoUIRowMax),
            @"default": @(kNanoDefaultMaxPairing) },
 
         @{ @"kind": @"stepper",
            @"key": kSettingsNanoMinPairing,
-           @"title": @"Setup Protocol Floor",
-           @"subtitle": @"Lowest pairing setup generation this iPhone will accept. Keep this at 23 so generation-23 setup messages are not rejected.",
+           @"title": @"设置协议下限",
+           @"subtitle": @"此 iPhone 会接受的最低配对设置代次。保持 23 以免拒绝第 23 代设置消息。",
            @"min": @(kNanoUIRowMin),
            @"max": @(kNanoUIRowMax),
            @"default": @(kNanoDefaultMinPairing) },
 
         @{ @"kind": @"stepper",
            @"key": kSettingsNanoMinPairingChipID,
-           @"title": @"Legacy Chip Floor",
-           @"subtitle": @"Leave this alone unless you are trying to pair an old S-chip watch, such as a Series 3.",
+           @"title": @"旧芯片下限",
+           @"subtitle": @"除非要配对旧款 S 芯片手表（如 Series 3），否则不要改动。",
            @"min": @(kNanoUIRowMin),
            @"max": @(kNanoUIRowMax),
            @"default": @(kNanoDefaultMinPairingChipID) },
 
         @{ @"kind": @"stepper",
            @"key": kSettingsNanoMinQuickSwitch,
-           @"title": @"Multi-Watch Switching",
-           @"subtitle": @"Leave this alone unless switching between multiple older paired watches is not working.",
+           @"title": @"多手表切换",
+           @"subtitle": @"除非在多块旧配对手表之间切换失效，否则不要改动。",
            @"min": @(kNanoUIRowMin),
            @"max": @(kNanoUIRowMax),
            @"default": @(kNanoDefaultMinQuickSwitch) },
 
         @{ @"kind": @"button",
-           @"title": @"Load Saved Override",
+           @"title": @"加载已保存的覆盖",
            @"action": @"nano-load" },
 
         @{ @"kind": @"button",
-           @"title": @"Use watchOS Range 99/23/10/6",
+           @"title": @"使用 watchOS 范围 99/23/10/6",
            @"action": @"nano-preset-newer" },
 
         @{ @"kind": @"button",
-           @"title": @"Apply Pairing Override",
+           @"title": @"应用配对覆盖",
            @"action": @"nano-apply" },
 
         @{ @"kind": @"button",
-           @"title": @"Remove Override",
+           @"title": @"移除覆盖",
            @"action": @"nano-clear",
            @"destructive": @YES },
     ];
@@ -8717,8 +8717,8 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"number",
            @"key": kSettingsDSDragCoefficientValue,
-           @"title": @"Coefficient",
-           @"subtitle": @"1.00 = default, 0.50 = 2× faster, 0.25 = 4× faster. Minimum is 0.01.",
+           @"title": @"系数",
+           @"subtitle": @"1.00 = 默认，0.50 = 快 2 倍，0.25 = 快 4 倍。最小为 0.01。",
            @"min": @0.01, @"max": @2.0, @"step": @0.01,
            @"precision": @2, @"default": @0.5 },
     ];
@@ -8728,32 +8728,32 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 {
     return @[
         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraLeft,
-           @"title": @"Home extra left",   @"min": @0,  @"max": @300, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"主屏左侧额外间距",   @"min": @0,  @"max": @300, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraRight,
-           @"title": @"Home extra right",  @"min": @0,  @"max": @300, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"主屏右侧额外间距",  @"min": @0,  @"max": @300, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraTop,
-           @"title": @"Home extra top",    @"min": @0,  @"max": @400, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"主屏顶部额外间距",    @"min": @0,  @"max": @400, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"number", @"key": kSettingsLayoutHomeExtraBottom,
-           @"title": @"Home extra bottom", @"min": @0,  @"max": @400, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"主屏底部额外间距", @"min": @0,  @"max": @400, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"number", @"key": kSettingsLayoutDockExtraHorizontal,
-           @"title": @"Dock extra horizontal", @"min": @0,  @"max": @200, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"程序坞水平额外间距", @"min": @0,  @"max": @200, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"number", @"key": kSettingsLayoutHomeScalePct,
-           @"title": @"Home icon scale",   @"min": @25, @"max": @250, @"step": @1, @"unit": @"%", @"default": @100 },
+           @"title": @"主屏图标缩放",   @"min": @25, @"max": @250, @"step": @1, @"unit": @"%", @"default": @100 },
         @{ @"kind": @"number", @"key": kSettingsLayoutDockScalePct,
-           @"title": @"Dock icon scale",   @"min": @25, @"max": @250, @"step": @1, @"unit": @"%", @"default": @100 },
+           @"title": @"程序坞图标缩放",   @"min": @25, @"max": @250, @"step": @1, @"unit": @"%", @"default": @100 },
     ];
 }
 
 - (NSArray<NSDictionary *> *)statbarRows
 {
     return @[
-        @{ @"kind": @"toggle", @"key": kSettingsStatBarCelsius,     @"title": @"Celsius" },
-        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowCPU,     @"title": @"Show CPU %" },
-        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowLabels,  @"title": @"Show CPU / RAM labels" },
-        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowNet,     @"title": @"Show network speed" },
-        @{ @"kind": @"toggle", @"key": kSettingsStatBarNetworkOnly, @"title": @"Network speed only" },
+        @{ @"kind": @"toggle", @"key": kSettingsStatBarCelsius,     @"title": @"摄氏度" },
+        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowCPU,     @"title": @"显示 CPU 百分比" },
+        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowLabels,  @"title": @"显示 CPU/RAM 标签" },
+        @{ @"kind": @"toggle", @"key": kSettingsStatBarShowNet,     @"title": @"显示网速" },
+        @{ @"kind": @"toggle", @"key": kSettingsStatBarNetworkOnly, @"title": @"仅网速" },
         @{ @"kind": @"slider", @"key": kSettingsStatBarRefreshRateSec,
-           @"title": @"Refresh rate", @"min": @1, @"max": @30, @"step": @1,
+           @"title": @"刷新率", @"min": @1, @"max": @30, @"step": @1,
            @"unit": @"s", @"default": @(kStatBarDefaultRefreshRateSec) },
     ];
 }
@@ -8763,10 +8763,10 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
     return @[
         @{ @"kind": @"info",
-           @"title": @"Position",
+           @"title": @"位置",
            @"subtitle": settings_nsbar_position_name([d integerForKey:kSettingsNSBarPosition]) },
         @{ @"kind": @"button",
-           @"title": @"Choose Position…",
+           @"title": @"选择位置…",
            @"action": @"nsbar-position" },
     ];
 }
@@ -8776,22 +8776,22 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"nicebar-grid" },
         @{ @"kind": @"info",
-           @"title": @"Layout",
-           @"subtitle": @"Top and bottom rows move separately. Changes update live while NiceBar Lite is running." },
+           @"title": @"布局",
+           @"subtitle": @"顶部和底部行独立移动。NiceBar Lite 运行时更改实时生效。" },
         @{ @"kind": @"slider", @"key": kSettingsNiceBarLiteLayoutTopSideInset,
-           @"title": @"Top side inset", @"min": @(-80), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"顶部内边距", @"min": @(-80), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"slider", @"key": kSettingsNiceBarLiteLayoutBottomSideInset,
-           @"title": @"Bottom side inset", @"min": @(-80), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"底部内边距", @"min": @(-80), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"slider", @"key": kSettingsNiceBarLiteLayoutTopY,
-           @"title": @"Top Y offset", @"min": @(-40), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"顶部 Y 偏移", @"min": @(-40), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"slider", @"key": kSettingsNiceBarLiteLayoutBottomY,
-           @"title": @"Bottom Y offset", @"min": @(-40), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
+           @"title": @"底部 Y 偏移", @"min": @(-40), @"max": @80, @"step": @1, @"unit": @"pt", @"default": @0 },
         @{ @"kind": @"slider", @"key": kSettingsNiceBarLiteLayoutCenterX,
-           @"title": @"Center X offset", @"min": @(-120), @"max": @120, @"step": @1, @"unit": @"pt", @"default": @0 },
-        @{ @"kind": @"toggle", @"key": kSettingsNiceBarLiteCelsius, @"title": @"Use Celsius" },
-        @{ @"kind": @"button", @"title": @"Traffic History", @"action": @"nicebar-traffic-history" },
+           @"title": @"居中 X 偏移", @"min": @(-120), @"max": @120, @"step": @1, @"unit": @"pt", @"default": @0 },
+        @{ @"kind": @"toggle", @"key": kSettingsNiceBarLiteCelsius, @"title": @"使用摄氏度" },
+        @{ @"kind": @"button", @"title": @"流量历史", @"action": @"nicebar-traffic-history" },
         @{ @"kind": @"button",
-           @"title": @"Apply Now",
+           @"title": @"立即应用",
            @"action": @"nicebar-apply" },
     ];
 }
@@ -8799,8 +8799,8 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 - (NSArray<NSDictionary *> *)rssiRows
 {
     return @[
-        @{ @"kind": @"toggle", @"key": kSettingsRSSIDisplayWifi, @"title": @"WiFi (bar count)" },
-        @{ @"kind": @"toggle", @"key": kSettingsRSSIDisplayCell, @"title": @"Cellular (dBm)" },
+        @{ @"kind": @"toggle", @"key": kSettingsRSSIDisplayWifi, @"title": @"WiFi（信号格数）" },
+        @{ @"kind": @"toggle", @"key": kSettingsRSSIDisplayCell, @"title": @"蜂窝（dBm）" },
     ];
 }
 
@@ -8813,8 +8813,8 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 {
     return @[
         @{ @"kind": @"button",
-           @"title": @"Test: Poll Daemon & Show Banner",
-           @"subtitle": @"Runs the live imagent detection path once. Banner shows the result; the [TYPEBANNER] log lines explain what was/wasn't found.",
+           @"title": @"测试：轮询守护进程并显示横幅",
+           @"subtitle": @"运行一次实时 imagent 检测路径。横幅显示结果；[TYPEBANNER] 日志行会说明找到与否。",
            @"action": @"typebanner-test" },
     ];
 }
@@ -8823,8 +8823,8 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 {
     return @[
         @{ @"kind": @"button",
-           @"title": @"Show Sample Island",
-           @"subtitle": @"Starts the same ActivityKit route used for captured incoming notification banners.",
+           @"title": @"显示示例灵动岛",
+           @"subtitle": @"启动与捕获来电通知横幅相同的 ActivityKit 路径。",
            @"action": @"notificationisland-sample" },
     ];
 }
@@ -8834,10 +8834,10 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"toggle",
            @"key": kSettingsGravityLiteDockEnabled,
-           @"title": @"Include Dock" },
+           @"title": @"包含程序坞" },
         @{ @"kind": @"slider",
            @"key": kSettingsGravityLiteMagnitudePct,
-           @"title": @"Gravity strength",
+           @"title": @"重力强度",
            @"min": @25,
            @"max": @300,
            @"step": @5,
@@ -8845,7 +8845,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @100 },
         @{ @"kind": @"slider",
            @"key": kSettingsGravityLiteBouncePct,
-           @"title": @"Bounce",
+           @"title": @"回弹",
            @"min": @0,
            @"max": @100,
            @"step": @5,
@@ -8853,7 +8853,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @50 },
         @{ @"kind": @"slider",
            @"key": kSettingsGravityLiteFrictionPct,
-           @"title": @"Friction",
+           @"title": @"摩擦力",
            @"min": @0,
            @"max": @100,
            @"step": @5,
@@ -8861,7 +8861,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @50 },
         @{ @"kind": @"slider",
            @"key": kSettingsGravityLiteResistancePct,
-           @"title": @"Resistance",
+           @"title": @"阻力",
            @"min": @0,
            @"max": @200,
            @"step": @5,
@@ -8869,17 +8869,17 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @50 },
         @{ @"kind": @"slider",
            @"key": kSettingsGravityLiteAngularResistancePct,
-           @"title": @"Spin resistance",
+           @"title": @"旋转阻力",
            @"min": @0,
            @"max": @200,
            @"step": @5,
            @"unit": @"%",
            @"default": @0 },
         @{ @"kind": @"button",
-           @"title": @"Explosion Pulse",
+           @"title": @"爆炸脉冲",
            @"action": @"gravitylite-explosion" },
         @{ @"kind": @"button",
-           @"title": @"Restore Icon Layout",
+           @"title": @"恢复图标布局",
            @"action": @"gravitylite-restore",
            @"destructive": @YES },
     ];
@@ -8890,7 +8890,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"slider",
            @"key": kSettingsVivoStyleSensitivityPct,
-           @"title": @"Sensitivity",
+           @"title": @"灵敏度",
            @"min": @50,
            @"max": @200,
            @"step": @5,
@@ -8898,7 +8898,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @100 },
         @{ @"kind": @"toggle",
            @"key": kSettingsVivoStyleParallaxEnabled,
-           @"title": @"Parallax (vivo style)" },
+           @"title": @"视差（vivo 风格）" },
     ];
 }
 
@@ -8907,24 +8907,24 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
     return @[
         @{ @"kind": @"info",
-           @"title": @"Mode",
+           @"title": @"模式",
            @"subtitle": settings_location_sim_mode_summary(d) },
 
         @{ @"kind": @"button",
-           @"title": @"Set Exact Coordinates…",
+           @"title": @"设置精确坐标…",
            @"action": @"locsim-set-exact" },
 
         @{ @"kind": @"button",
-           @"title": @"Major Cities…",
+           @"title": @"主要城市…",
            @"action": @"locsim-major-cities" },
 
         @{ @"kind": @"button",
-           @"title": @"Simulate Rockaway Test Point",
+           @"title": @"模拟 Rockaway 测试点",
            @"action": @"locsim-preset-rockaway" },
 
         @{ @"kind": @"slider",
            @"key": kSettingsLocationSimAltitude,
-           @"title": @"Altitude",
+           @"title": @"海拔",
            @"min": @(-100),
            @"max": @1000,
            @"step": @1,
@@ -8933,7 +8933,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 
         @{ @"kind": @"slider",
            @"key": kSettingsLocationSimHorizontalAccuracy,
-           @"title": @"Accuracy",
+           @"title": @"精度",
            @"min": @1,
            @"max": @100,
            @"step": @1,
@@ -8941,12 +8941,12 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"default": @(kLocationSimDefaultAccuracy) },
 
         @{ @"kind": @"button",
-           @"title": @"Simulate Current Target",
+           @"title": @"模拟当前目标",
            @"action": @"locsim-apply" },
 
         @{ @"kind": @"button",
-           @"title": @"Restore Real Location",
-           @"subtitle": @"Reset can take a few minutes. If location still looks simulated, reboot and wait a little longer.",
+           @"title": @"恢复真实位置",
+           @"subtitle": @"重置可能需要几分钟。如果位置仍显示为模拟，请重启并稍等。",
            @"action": @"locsim-stop",
            @"destructive": @YES },
     ];
@@ -8960,61 +8960,61 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSString *downloadedPath = [d stringForKey:kSettingsIPADecryptorDownloadedIPAPath] ?: @"";
     NSMutableArray<NSDictionary *> *rows = [NSMutableArray arrayWithArray:@[
         @{ @"kind": @"info",
-           @"title": @"App Store Account",
+           @"title": @"App Store 账号",
            @"subtitle": ipadecryptor_app_store_account_summary() },
         @{ @"kind": @"button",
            @"title": ipadecryptor_has_app_store_account()
                 ? @"Sign In Again…"
                 : @"Sign In to App Store…",
-           @"subtitle": @"Required before Cyanide can request an authenticated IPA download ticket. 2FA is requested after Apple asks for it.",
+           @"subtitle": @"Cyanide 请求经过认证的 IPA 下载凭证前所必需。Apple 要求时会请求双重认证。",
            @"action": @"ipadec-signin" },
         @{ @"kind": @"info",
-           @"title": @"Selected App",
+           @"title": @"已选应用",
            @"subtitle": settings_ipadecryptor_target_summary(d) },
         @{ @"kind": @"info",
-           @"title": @"App Store Link",
+           @"title": @"App Store 链接",
            @"subtitle": settings_ipadecryptor_app_store_summary(d) },
         @{ @"kind": @"info",
-           @"title": @"Download Status",
+           @"title": @"下载状态",
            @"subtitle": [d stringForKey:kSettingsIPADecryptorDownloadStatus] ?: @"Not started." },
         @{ @"kind": @"info",
-           @"title": @"Output Folder",
+           @"title": @"输出文件夹",
            @"subtitle": ipadecryptor_default_output_directory().length > 0
                 ? ipadecryptor_default_output_directory()
                 : @"Cyanide Documents/DecryptedIPAs" },
         @{ @"kind": @"button",
-           @"title": @"Choose Installed App…",
+           @"title": @"选择已安装应用…",
            @"action": @"ipadec-choose" },
         @{ @"kind": @"button",
-           @"title": @"Paste App Store Link & Download…",
-           @"subtitle": @"Resolves the link, then starts the IPA download path.",
+           @"title": @"粘贴 App Store 链接并下载…",
+           @"subtitle": @"解析链接，然后开始 IPA 下载流程。",
            @"action": @"ipadec-paste-link" },
     ]];
     if (appStoreInput.length > 0) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Download IPA from App Store",
-                           @"subtitle": @"Requests an authenticated download ticket, then fetches the encrypted IPA to Documents.",
+                           @"title": @"从 App Store 下载 IPA",
+                           @"subtitle": @"请求经过认证的下载凭证，然后将加密 IPA 下载到 Documents。",
                            @"action": @"ipadec-download" }];
     }
     if (ipadecryptor_has_app_store_account()) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Clear Saved App Store Token",
+                           @"title": @"清除已保存的 App Store 令牌",
                            @"action": @"ipadec-clear-account",
                            @"destructive": @YES }];
     }
     if (downloadedPath.length > 0) {
         [rows addObject:@{ @"kind": @"info",
-                           @"title": @"Downloaded IPA",
+                           @"title": @"已下载 IPA",
                            @"subtitle": downloadedPath }];
     }
     if (bundleID.length > 0) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Probe Target",
-                           @"subtitle": @"Reads the app bundle and reports the main Mach-O FairPlay encryption command.",
+                           @"title": @"探测目标",
+                           @"subtitle": @"读取应用包并报告主 Mach-O FairPlay 加密命令。",
                            @"action": @"ipadec-probe" }];
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Start Decrypt",
-                           @"subtitle": @"Runs the in-dev pipeline. Dump and IPA writer stages are still being wired.",
+                           @"title": @"开始解密",
+                           @"subtitle": @"运行开发中流程。Dump 和 IPA 写入阶段仍在接通。",
                            @"action": @"ipadec-start" }];
     }
     return rows;
@@ -9026,7 +9026,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSString *selected = settings_themer_selected_theme_display_name();
     NSMutableArray<NSDictionary *> *rows = [NSMutableArray arrayWithArray:@[
         @{ @"kind": @"info",
-           @"title": @"Selected Theme",
+           @"title": @"已选主题",
            @"subtitle": hasSelection ? selected : @"None selected. Pick a theme before running the icon theme engine." },
 
         @{ @"kind": @"button",
@@ -9035,16 +9035,16 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
            @"action": @"themer-select-ios6" },
 
         @{ @"kind": @"button",
-           @"title": @"Import Custom Theme…",
+           @"title": @"导入自定义主题…",
            @"action": @"themer-import" },
 
         @{ @"kind": @"button",
-           @"title": @"Theme Format Guide",
+           @"title": @"主题格式指南",
            @"action": @"themer-guide" },
     ]];
     if (hasSelection) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Clear Selected Theme",
+                           @"title": @"清除已选主题",
                            @"action": @"themer-clear",
                            @"destructive": @YES }];
     }
@@ -9057,21 +9057,21 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSString *selected = settings_snowboardlite_selected_theme_display_name();
     NSMutableArray<NSDictionary *> *rows = [NSMutableArray arrayWithArray:@[
         @{ @"kind": @"info",
-           @"title": @"Selected Theme",
+           @"title": @"已选主题",
            @"subtitle": hasSelection ? selected : @"None selected. Pick or import a theme before running SnowBoard Lite." },
         @{ @"kind": @"button",
            @"title": [selected isEqualToString:@"iOS 6 Theme"] ? @"iOS 6 Theme ✓" : @"Use iOS 6 Theme",
            @"action": @"sbl-select-ios6" },
         @{ @"kind": @"button",
-           @"title": @"Import Theme Folder…",
+           @"title": @"导入主题文件夹…",
            @"action": @"sbl-import-folder" },
         @{ @"kind": @"button",
-           @"title": @"Import Theme Archive (ZIP/DEB)…",
+           @"title": @"导入主题压缩包（ZIP/DEB）…",
            @"action": @"sbl-import-archive" },
     ]];
     if (hasSelection) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Clear Selected Theme",
+                           @"title": @"清除已选主题",
                            @"action": @"sbl-clear",
                            @"destructive": @YES }];
     }
@@ -9082,15 +9082,15 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 {
     NSMutableArray<NSDictionary *> *rows = [NSMutableArray arrayWithArray:@[
         @{ @"kind": @"info",
-           @"title": @"Selected Video",
+           @"title": @"已选视频",
            @"subtitle": settings_livewp_video_detail() },
         @{ @"kind": @"button",
-           @"title": @"Choose Video…",
+           @"title": @"选择视频…",
            @"action": @"livewp-select-video" },
     ]];
     if ([[NSUserDefaults standardUserDefaults] stringForKey:kSettingsLiveWPVideoPath].length > 0) {
         [rows addObject:@{ @"kind": @"button",
-                           @"title": @"Clear Selected Video",
+                           @"title": @"清除已选视频",
                            @"action": @"livewp-clear",
                            @"destructive": @YES }];
     }
@@ -9103,13 +9103,13 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"info",
            @"title": applied ? @"Current Style: Grid" : @"Current Style: Stock",
-           @"subtitle": @"This is a runtime SpringBoard method patch. It does not write system files; respring restores the stock app switcher." },
+           @"subtitle": @"这是桌面方法的运行时补丁，不写入系统文件；重启后恢复原始应用切换器。" },
         @{ @"kind": @"info",
-           @"title": @"Session note",
-           @"subtitle": @"If you respring after Hide Home Bar, run App Switcher Grid again because respring resets this live SpringBoard patch." },
+           @"title": @"会话备注",
+           @"subtitle": @"如果在隐藏主屏幕条后重启，请重新运行应用切换器网格，因为重启会重置此实时桌面补丁。" },
         @{ @"kind": @"button",
-           @"title": @"Restore Stock Switcher",
-           @"subtitle": @"Restores the original switcher style in the active SpringBoard session when available.",
+           @"title": @"恢复原始切换器",
+           @"subtitle": @"可用时在活动的桌面会话中恢复原始切换器样式。",
            @"action": @"appswitchergrid-restore",
            @"destructive": @YES },
     ];
@@ -9120,31 +9120,31 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     return @[
         @{ @"kind": @"info",
            @"title": @"FastLockX Lite",
-           @"subtitle": @"Always On keeps the Face ID retry pulse and unlock request armed in SpringBoard until Disable, Clean Up, or respring." },
+           @"subtitle": @"始终开启会在桌面中保持 Face ID 重试脉冲和解锁请求，直到停用、清理或重启。" },
         @{ @"kind": @"button",
-           @"title": @"Enable Always On",
-           @"subtitle": @"Keeps pickup-to-unlock armed after Cyanide closes.",
+           @"title": @"启用始终开启",
+           @"subtitle": @"在 Cyanide 关闭后保持拿起解锁处于待命状态。",
            @"action": @"fastlockx-enable" },
         @{ @"kind": @"button",
-           @"title": @"Disable",
-           @"subtitle": @"Stops the SpringBoard timers.",
+           @"title": @"停用",
+           @"subtitle": @"停止桌面计时器。",
            @"action": @"fastlockx-disable" },
         @{ @"kind": @"number",
            @"key": kSettingsFastLockXLiteRetryInterval,
-           @"title": @"Retry interval",
-           @"subtitle": @"Always On uses this as the off→on pulse gap. Default is 0.3s.",
+           @"title": @"重试间隔",
+           @"subtitle": @"始终开启使用此值作为关→开脉冲间隔。默认 0.3 秒。",
            @"min": @0.1, @"max": @2.0, @"step": @0.1, @"unit": @"s", @"precision": @1, @"default": @0.3 },
         @{ @"key": kSettingsFastLockXLiteBlockMusic,
-           @"title": @"Block if media is active — In progress",
-           @"subtitle": @"In progress — not wired yet. This blocker is disabled for now.",
+           @"title": @"媒体播放时拦截 — 进行中",
+           @"subtitle": @"进行中 — 尚未接通。此拦截条件暂时停用。",
            @"disabled": @YES },
         @{ @"key": kSettingsFastLockXLiteBlockFlashlight,
-           @"title": @"Block if flashlight is on — In progress",
-           @"subtitle": @"In progress — not wired yet. This blocker is disabled for now.",
+           @"title": @"手电筒开启时拦截 — 进行中",
+           @"subtitle": @"进行中 — 尚未接通。此拦截条件暂时停用。",
            @"disabled": @YES },
         @{ @"key": kSettingsFastLockXLiteBlockLowPower,
-           @"title": @"Block in Low Power Mode — In progress",
-           @"subtitle": @"In progress — not wired yet. This blocker is disabled for now.",
+           @"title": @"低电量模式拦截 — 进行中",
+           @"subtitle": @"进行中 — 尚未接通。此拦截条件暂时停用。",
            @"disabled": @YES },
     ];
 }
@@ -9154,30 +9154,30 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
     NSMutableArray *out = [NSMutableArray array];
     if (section == SectionSBC) {
-        [out addObject:@{@"title": @"Dock icons",       @"value": [@([d integerForKey:kSettingsSBCDockIcons])  stringValue]}];
-        [out addObject:@{@"title": @"Home columns",     @"value": [@([d integerForKey:kSettingsSBCCols])        stringValue]}];
-        [out addObject:@{@"title": @"Home rows",        @"value": [@([d integerForKey:kSettingsSBCRows])        stringValue]}];
-        [out addObject:@{@"title": @"Hide icon labels", @"value": [d boolForKey:kSettingsSBCHideLabels] ? @"On" : @"Off"}];
+        [out addObject:@{@"title": @"程序坞图标数",       @"value": [@([d integerForKey:kSettingsSBCDockIcons])  stringValue]}];
+        [out addObject:@{@"title": @"主屏列数",     @"value": [@([d integerForKey:kSettingsSBCCols])        stringValue]}];
+        [out addObject:@{@"title": @"主屏行数",        @"value": [@([d integerForKey:kSettingsSBCRows])        stringValue]}];
+        [out addObject:@{@"title": @"隐藏图标标签", @"value": [d boolForKey:kSettingsSBCHideLabels] ? @"开" : @"关"}];
     } else if (section == SectionLayoutExtras) {
-        [out addObject:@{@"title": @"Home extra L/R",   @"value": [NSString stringWithFormat:@"%ld/%ld",
+        [out addObject:@{@"title": @"主屏左右额外间距",   @"value": [NSString stringWithFormat:@"%ld/%ld",
                                                                     (long)[d integerForKey:kSettingsLayoutHomeExtraLeft],
                                                                     (long)[d integerForKey:kSettingsLayoutHomeExtraRight]]}];
-        [out addObject:@{@"title": @"Home extra T/B",   @"value": [NSString stringWithFormat:@"%ld/%ld",
+        [out addObject:@{@"title": @"主屏上下额外间距",   @"value": [NSString stringWithFormat:@"%ld/%ld",
                                                                     (long)[d integerForKey:kSettingsLayoutHomeExtraTop],
                                                                     (long)[d integerForKey:kSettingsLayoutHomeExtraBottom]]}];
-        [out addObject:@{@"title": @"Dock extra H",     @"value": [@([d integerForKey:kSettingsLayoutDockExtraHorizontal]) stringValue]}];
-        [out addObject:@{@"title": @"Home scale %",     @"value": [@([d integerForKey:kSettingsLayoutHomeScalePct]) stringValue]}];
-        [out addObject:@{@"title": @"Dock scale %",     @"value": [@([d integerForKey:kSettingsLayoutDockScalePct]) stringValue]}];
+        [out addObject:@{@"title": @"程序坞水平额外间距",     @"value": [@([d integerForKey:kSettingsLayoutDockExtraHorizontal]) stringValue]}];
+        [out addObject:@{@"title": @"主屏缩放 %",     @"value": [@([d integerForKey:kSettingsLayoutHomeScalePct]) stringValue]}];
+        [out addObject:@{@"title": @"程序坞缩放 %",     @"value": [@([d integerForKey:kSettingsLayoutDockScalePct]) stringValue]}];
     } else if (section == SectionStatBar) {
-        [out addObject:@{@"title": @"Celsius",             @"value": [d boolForKey:kSettingsStatBarCelsius]    ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Show CPU %",          @"value": [d boolForKey:kSettingsStatBarShowCPU]    ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Show CPU/RAM labels", @"value": [d boolForKey:kSettingsStatBarShowLabels] ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Show net speed",      @"value": [d boolForKey:kSettingsStatBarShowNet]    ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Network speed only",  @"value": [d boolForKey:kSettingsStatBarNetworkOnly] ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Refresh rate",        @"value": [NSString stringWithFormat:@"%lds",
+        [out addObject:@{@"title": @"摄氏度",             @"value": [d boolForKey:kSettingsStatBarCelsius]    ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"显示 CPU 百分比",          @"value": [d boolForKey:kSettingsStatBarShowCPU]    ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"显示 CPU/RAM 标签", @"value": [d boolForKey:kSettingsStatBarShowLabels] ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"显示网速",      @"value": [d boolForKey:kSettingsStatBarShowNet]    ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"仅网速",  @"value": [d boolForKey:kSettingsStatBarNetworkOnly] ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"刷新率",        @"value": [NSString stringWithFormat:@"%lds",
                                                                        (long)[d integerForKey:kSettingsStatBarRefreshRateSec]]}];
     } else if (section == SectionNSBar) {
-        [out addObject:@{@"title": @"Position", @"value": settings_nsbar_position_name([d integerForKey:kSettingsNSBarPosition])}];
+        [out addObject:@{@"title": @"位置", @"value": settings_nsbar_position_name([d integerForKey:kSettingsNSBarPosition])}];
     } else if (section == SectionNiceBarLite) {
         for (NSInteger i = 0; i < NiceBarLiteSlotCount; i++) {
             NSInteger kind = [d integerForKey:settings_nicebar_key(kSettingsNiceBarLiteSlotKindPrefix, i)];
@@ -9185,52 +9185,52 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
                              @"value": settings_nicebar_kind_name(kind)}];
         }
     } else if (section == SectionRSSI) {
-        [out addObject:@{@"title": @"WiFi (bar count)", @"value": [d boolForKey:kSettingsRSSIDisplayWifi] ? @"On" : @"Off"}];
-        [out addObject:@{@"title": @"Cellular (dBm)",   @"value": [d boolForKey:kSettingsRSSIDisplayCell] ? @"On" : @"Off"}];
+        [out addObject:@{@"title": @"WiFi（信号格数）", @"value": [d boolForKey:kSettingsRSSIDisplayWifi] ? @"开" : @"关"}];
+        [out addObject:@{@"title": @"蜂窝（dBm）",   @"value": [d boolForKey:kSettingsRSSIDisplayCell] ? @"开" : @"关"}];
     } else if (section == SectionAppSwitcherGrid) {
-        [out addObject:@{@"title": @"Switcher style",
+        [out addObject:@{@"title": @"切换器样式",
                          @"value": settings_tweak_is_applied(kSettingsAppSwitcherGridEnabled) ? @"Grid" : @"Stock"}];
     } else if (section == SectionFastLockXLite) {
         BOOL alwaysOnIntent = [d boolForKey:kSettingsFastLockXLiteEnabled];
         BOOL alwaysOnApplied = settings_tweak_is_applied(kSettingsFastLockXLiteEnabled);
-        [out addObject:@{@"title": @"Always On",
-                         @"value": alwaysOnApplied ? @"Enabled" : (alwaysOnIntent ? @"Queued" : @"Off")}];
-        [out addObject:@{@"title": @"Retry interval",
+        [out addObject:@{@"title": @"始终开启",
+                         @"value": alwaysOnApplied ? @"Enabled" : (alwaysOnIntent ? @"Queued" : @"关")}];
+        [out addObject:@{@"title": @"重试间隔",
                          @"value": [NSString stringWithFormat:@"%.1fs", settings_fastlockx_lite_retry_interval(d)]}];
-        [out addObject:@{@"title": @"Blockers",
+        [out addObject:@{@"title": @"拦截条件",
                          @"value": @"In progress"}];
     } else if (section == SectionPowercuff) {
         NSString *lvl = [d stringForKey:kSettingsPowercuffLevel] ?: @"nominal";
-        [out addObject:@{@"title": @"Level", @"value": lvl}];
+        [out addObject:@{@"title": @"级别", @"value": lvl}];
     } else if (section == SectionDragCoefficient) {
         double v = settings_drag_coefficient_value(d);
-        [out addObject:@{@"title": @"Coefficient", @"value": [NSString stringWithFormat:@"%.2f", v]}];
+        [out addObject:@{@"title": @"系数", @"value": [NSString stringWithFormat:@"%.2f", v]}];
     } else if (section == SectionNanoRegistry) {
-        [out addObject:@{@"title": @"watchOS limit",      @"value": [@([d integerForKey:kSettingsNanoMaxPairing])       stringValue]}];
-        [out addObject:@{@"title": @"Setup floor",        @"value": [@([d integerForKey:kSettingsNanoMinPairing])       stringValue]}];
-        [out addObject:@{@"title": @"Legacy chip floor",  @"value": [@([d integerForKey:kSettingsNanoMinPairingChipID]) stringValue]}];
-        [out addObject:@{@"title": @"Multi-watch switch", @"value": [@([d integerForKey:kSettingsNanoMinQuickSwitch])   stringValue]}];
+        [out addObject:@{@"title": @"watchOS 上限",      @"value": [@([d integerForKey:kSettingsNanoMaxPairing])       stringValue]}];
+        [out addObject:@{@"title": @"设置下限",        @"value": [@([d integerForKey:kSettingsNanoMinPairing])       stringValue]}];
+        [out addObject:@{@"title": @"旧芯片下限",  @"value": [@([d integerForKey:kSettingsNanoMinPairingChipID]) stringValue]}];
+        [out addObject:@{@"title": @"多手表切换", @"value": [@([d integerForKey:kSettingsNanoMinQuickSwitch])   stringValue]}];
     } else if (section == SectionThemer) {
-        [out addObject:@{@"title": @"Theme", @"value": settings_themer_selected_theme_display_name()}];
+        [out addObject:@{@"title": @"主题", @"value": settings_themer_selected_theme_display_name()}];
     } else if (section == SectionSnowBoardLite) {
-        [out addObject:@{@"title": @"Theme", @"value": settings_snowboardlite_selected_theme_display_name()}];
+        [out addObject:@{@"title": @"主题", @"value": settings_snowboardlite_selected_theme_display_name()}];
     } else if (section == SectionLiveWP) {
-        [out addObject:@{@"title": @"Video", @"value": settings_livewp_video_detail()}];
+        [out addObject:@{@"title": @"视频", @"value": settings_livewp_video_detail()}];
     } else if (section == SectionLocationSim) {
-        [out addObject:@{@"title": @"Target", @"value": settings_location_sim_target_summary(d)}];
+        [out addObject:@{@"title": @"目标", @"value": settings_location_sim_target_summary(d)}];
     } else if (section == SectionIPADecryptor) {
-        [out addObject:@{@"title": @"Target", @"value": settings_ipadecryptor_target_summary(d)}];
+        [out addObject:@{@"title": @"目标", @"value": settings_ipadecryptor_target_summary(d)}];
         [out addObject:@{@"title": @"App Store", @"value": settings_ipadecryptor_app_store_summary(d)}];
     } else if (section == SectionGravityLite) {
-        [out addObject:@{@"title": @"Dock",         @"value": [d boolForKey:kSettingsGravityLiteDockEnabled] ? @"Included" : @"Home only"}];
-        [out addObject:@{@"title": @"Strength",     @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteMagnitudePct]]}];
-        [out addObject:@{@"title": @"Bounce",       @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteBouncePct]]}];
-        [out addObject:@{@"title": @"Friction",     @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteFrictionPct]]}];
-        [out addObject:@{@"title": @"Resistance",   @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteResistancePct]]}];
-        [out addObject:@{@"title": @"Spin resist.", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteAngularResistancePct]]}];
+        [out addObject:@{@"title": @"程序坞",         @"value": [d boolForKey:kSettingsGravityLiteDockEnabled] ? @"Included" : @"Home only"}];
+        [out addObject:@{@"title": @"强度",     @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteMagnitudePct]]}];
+        [out addObject:@{@"title": @"回弹",       @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteBouncePct]]}];
+        [out addObject:@{@"title": @"摩擦力",     @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteFrictionPct]]}];
+        [out addObject:@{@"title": @"阻力",   @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteResistancePct]]}];
+        [out addObject:@{@"title": @"旋转阻力", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteAngularResistancePct]]}];
     } else if (section == SectionVivoStyle) {
-        [out addObject:@{@"title": @"Sensitivity", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsVivoStyleSensitivityPct]]}];
-        [out addObject:@{@"title": @"Parallax",    @"value": [d boolForKey:kSettingsVivoStyleParallaxEnabled] ? @"On" : @"Off"}];
+        [out addObject:@{@"title": @"灵敏度", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsVivoStyleSensitivityPct]]}];
+        [out addObject:@{@"title": @"视差",    @"value": [d boolForKey:kSettingsVivoStyleParallaxEnabled] ? @"开" : @"关"}];
     }
     return out;
 }
@@ -9394,11 +9394,11 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 {
     if (self.detailMode) return nil;
     switch ((RootSection)section) {
-        case RootSectionChangelog:      return self.changelogExpanded ? @"What's New" : nil;
+        case RootSectionChangelog:      return self.changelogExpanded ? @"更新日志" : nil;
         case RootSectionActions:        return @"Quick Actions";
         case RootSectionTweakBundles:   return self.tweakBundleRows.count   > 0 ? @"Tweaks" : nil;
-        case RootSectionInDev:         return self.inDevBundleRows.count   > 0 ? @"In Development" : nil;
-        case RootSectionSystemBundles:  return self.systemBundleRows.count  > 0 ? @"System" : nil;
+        case RootSectionInDev:         return self.inDevBundleRows.count   > 0 ? @"开发中" : nil;
+        case RootSectionSystemBundles:  return self.systemBundleRows.count  > 0 ? @"系统" : nil;
         case RootSectionAbout:          return @"About";
         default:                        return nil;
     }
@@ -9483,7 +9483,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         return @"Runtime patch. It changes SpringBoard's app switcher style in memory, writes no system files, and a respring restores stock. Unsupported builds may glitch the app switcher or crash SpringBoard.";
     }
     if (s == SectionVivoStyle) {
-        return @"Gyro-driven flip-card wallpaper (vivo OriginOS style). Drop photos into Documents/VivoStyleImages (via Files or the in-app file manager), then run Apply. Tilt the phone left/right to crossfade between wallpapers with optional parallax.";
+        return @"陀螺仪驱动的翻转卡片壁纸（vivo OriginOS 风格）。先将照片放入 Documents/VivoStyleImages（通过文件 App 或应用内文件管理器），然后运行应用。左右倾斜手机即可在壁纸之间交叉淡入，可开启视差。";
     }
     if (s == SectionGravityLite) {
         return @"RemoteCall-only core port of Julio Verne's Gravity. Run applies UIDynamicAnimator gravity, collision, bounce, friction, optional dock physics, and accelerometer steering to SpringBoard icon snapshots. It can restore the icon layout or fire a manual explosion pulse while the SpringBoard session is active.\n\nNot included in this core port: Activator/Home-button hooks, drag gestures, automatic shake effects, and preference-daemon notifications.";
@@ -9578,7 +9578,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     cell.textLabel.text = row[@"title"];
     cell.textLabel.font = [UIFont systemFontOfSize:17.0];
     cell.textLabel.textColor = UIColor.tertiaryLabelColor;
-    cell.detailTextLabel.text = @"In Development";
+    cell.detailTextLabel.text = @"开发中";
     cell.detailTextLabel.font = [UIFont systemFontOfSize:13.0];
     cell.detailTextLabel.textColor = UIColor.tertiaryLabelColor;
     cell.accessoryType = UITableViewCellAccessoryNone;
@@ -9878,7 +9878,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         self.pendingThemeImportMode = @"themer";
         [self presentViewController:picker animated:YES completion:nil];
     }]];
-    [hint addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [hint addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:hint animated:YES completion:nil];
 }
 
@@ -9897,7 +9897,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         self.pendingThemeImportMode = @"snowboardlite";
         [self presentViewController:picker animated:YES completion:nil];
     }]];
-    [hint addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [hint addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:hint animated:YES completion:nil];
 }
 
@@ -9920,7 +9920,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         self.pendingThemeImportMode = @"snowboardlite";
         [self presentViewController:picker animated:YES completion:nil];
     }]];
-    [hint addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [hint addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:hint animated:YES completion:nil];
 }
 
@@ -9941,7 +9941,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         (void)a;
         [self presentLiveWPDocumentPicker];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [sheet addAction:[UIAlertAction actionWithTitle:@"取消"
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
     UIPopoverPresentationController *pop = sheet.popoverPresentationController;
@@ -10496,7 +10496,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
             [self reloadSectionOrAll:SectionNSBar];
         }]];
     }
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     settings_present_controller(ac, self);
 }
 
@@ -10528,9 +10528,9 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
             return text.length ? text : @"Weather --";
         }
         case NiceBarLiteContentOff:
-            return @"Hidden";
+            return @"已隐藏";
     }
-    return @"Hidden";
+    return @"已隐藏";
 }
 
 - (UIButton *)nicebarSlotButton:(NSInteger)slot
@@ -10623,7 +10623,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
         field.text = [d stringForKey:key] ?: @"";
         field.clearButtonMode = UITextFieldViewModeWhileEditing;
     }];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Save" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         NSString *value = ac.textFields.firstObject.text ?: @"";
         [d setInteger:NiceBarLiteContentCustomText forKey:settings_nicebar_key(kSettingsNiceBarLiteSlotKindPrefix, slot)];
@@ -10721,7 +10721,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
     [sheet addAction:[UIAlertAction actionWithTitle:@"中文" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         [self nicebarSetWeatherLanguage:@"zh" forSlot:slot];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     settings_present_controller(sheet, self);
 }
 
@@ -10759,7 +10759,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:settings_nicebar_slot_name(slot)
                                                                  message:nil
                                                           preferredStyle:UIAlertControllerStyleActionSheet];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Off" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
+    [ac addAction:[UIAlertAction actionWithTitle:@"关" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         [d setInteger:NiceBarLiteContentOff forKey:settings_nicebar_key(kSettingsNiceBarLiteSlotKindPrefix, slot)];
         [d synchronize];
         settings_schedule_live_apply_for_key(settings_nicebar_key(kSettingsNiceBarLiteSlotKindPrefix, slot));
@@ -10777,7 +10777,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
     [ac addAction:[UIAlertAction actionWithTitle:@"Weather" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         [self presentNiceBarWeatherLanguagePickerForSlot:slot];
     }]];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     settings_present_controller(ac, self);
 }
 
@@ -10939,7 +10939,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
     [ac addAction:[UIAlertAction actionWithTitle:classicTitle style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
         [self selectAppIconAtRow:1 inTableView:self.tableView];
     }]];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     ac.popoverPresentationController.sourceView = self.view;
     ac.popoverPresentationController.sourceRect = CGRectMake(self.view.bounds.size.width / 2, self.view.bounds.size.height / 2, 0, 0);
     [self presentViewController:ac animated:YES completion:nil];
@@ -10966,7 +10966,7 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
     }
 
     UIViewController *vc = [[UIViewController alloc] init];
-    vc.title = @"Log";
+    vc.title = @"日志";
     vc.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
 
     UITextView *tv = [[UITextView alloc] init];
@@ -11895,7 +11895,7 @@ void cyanide_present_contact(UIViewController *host)
     }];
 
     __weak typeof(self) weakSelf = self;
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Save"
                                            style:UIAlertActionStyleDefault
                                          handler:^(__unused UIAlertAction *action) {
@@ -12006,7 +12006,7 @@ void cyanide_present_contact(UIViewController *host)
                                                style:UIAlertActionStyleDefault
                                              handler:nil]];
     }
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     ac.popoverPresentationController.sourceView = self.view;
     ac.popoverPresentationController.sourceRect = self.view.bounds;
     settings_present_controller(ac, self);
@@ -12065,7 +12065,7 @@ void cyanide_present_contact(UIViewController *host)
         field.clearButtonMode = UITextFieldViewModeWhileEditing;
     }];
     __weak typeof(self) weakSelf = self;
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Sign In"
                                            style:UIAlertActionStyleDefault
                                          handler:^(__unused UIAlertAction *action) {
@@ -12093,7 +12093,7 @@ void cyanide_present_contact(UIViewController *host)
         field.clearButtonMode = UITextFieldViewModeWhileEditing;
     }];
     __weak typeof(self) weakSelf = self;
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Verify"
                                            style:UIAlertActionStyleDefault
                                          handler:^(__unused UIAlertAction *action) {
@@ -12205,7 +12205,7 @@ void cyanide_present_contact(UIViewController *host)
         field.clearButtonMode = UITextFieldViewModeWhileEditing;
     }];
     __weak typeof(self) weakSelf = self;
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Resolve"
                                            style:UIAlertActionStyleDefault
                                          handler:^(__unused UIAlertAction *action) {
@@ -12690,7 +12690,7 @@ void cyanide_present_contact(UIViewController *host)
         }
     };
 
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     [ac addAction:[UIAlertAction actionWithTitle:@"Set Target"
                                            style:UIAlertActionStyleDefault
                                          handler:^(__unused UIAlertAction *action) {
@@ -12736,7 +12736,7 @@ void cyanide_present_contact(UIViewController *host)
             [strongSelf runLocationSimApply:YES];
         }]];
     }
-    [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
     ac.popoverPresentationController.sourceView = self.view;
     ac.popoverPresentationController.sourceRect = self.view.bounds;
     settings_present_controller(ac, self);
@@ -12884,7 +12884,7 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Clean Up?"
                                  message:@"Stops live SpringBoard sessions and closes local KRW state. The next Run will try recovery first."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel"
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消"
                                                    style:UIAlertActionStyleCancel
                                                  handler:nil]];
             [ac addAction:[UIAlertAction actionWithTitle:@"Clean Up"
@@ -12898,7 +12898,7 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Respring?"
                                  message:@"Are you sure you want to respring? SpringBoard will restart."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel"
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消"
                                                    style:UIAlertActionStyleCancel
                                                  handler:nil]];
             __weak typeof(self) weakSelf = self;
@@ -12934,7 +12934,7 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Reset All Packages?"
                                  message:@"Deactivates every package and clears pending changes. Already-applied patches stay until respring or reboot. Per-tweak settings are not affected."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel"
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消"
                                                    style:UIAlertActionStyleCancel
                                                  handler:nil]];
             [ac addAction:[UIAlertAction actionWithTitle:@"Reset"
@@ -13020,8 +13020,8 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Apply Pairing Override?"
                                  message:@"Saves these watchOS pairing settings on this iPhone. Respring or reboot afterwards before trying to pair."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Apply" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+            [ac addAction:[UIAlertAction actionWithTitle:@"应用" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
                 settings_run_nano_apply_action();
             }]];
             settings_present_controller(ac, self);
@@ -13034,7 +13034,7 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Seed Compatibility Index?"
                                  message:@"Adds this phone's product type to the local NanoRegistry compatibility-index MobileAsset and saves a .cyanide.bak backup beside the original file."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
             [ac addAction:[UIAlertAction actionWithTitle:@"Seed" style:UIAlertActionStyleDefault handler:^(UIAlertAction *_) {
                 settings_run_nano_seed_action();
             }]];
@@ -13044,8 +13044,8 @@ void cyanide_present_contact(UIViewController *host)
                 alertControllerWithTitle:@"Remove Pairing Override?"
                                  message:@"Removes the saved Watch Pairing Override without touching the rest of your watch data. Respring or reboot afterwards."
                           preferredStyle:UIAlertControllerStyleAlert];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-            [ac addAction:[UIAlertAction actionWithTitle:@"Remove" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *_) {
+            [ac addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+            [ac addAction:[UIAlertAction actionWithTitle:@"移除" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *_) {
                 settings_run_nano_clear_action();
             }]];
             settings_present_controller(ac, self);
@@ -13544,7 +13544,7 @@ void cyanide_present_contact(UIViewController *host)
             [self presentViewController:dp animated:YES completion:nil];
             return;
         } else if ([action isEqualToString:@"quickloader-open-sources"]) {
-            [self selectBottomTabNamed:@"Sources"];
+            [self selectBottomTabNamed:@"源"];
             return;
         } else if ([action isEqualToString:@"quickloader-clear"]) {
             NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
@@ -13594,7 +13594,7 @@ void cyanide_present_contact(UIViewController *host)
         NSString *action = row[@"action"];
 
         if ([action isEqualToString:@"repotweaks-open-manager"]) {
-            [self selectBottomTabNamed:@"Sources"];
+            [self selectBottomTabNamed:@"源"];
         }
         return;
     }
@@ -13629,7 +13629,7 @@ void cyanide_present_contact(UIViewController *host)
 
 - (NSArray<NSDictionary *> *)repoTweaksRows {
     return @[
-        @{ @"kind": @"button", @"action": @"repotweaks-open-manager", @"title": @"📦 Open Sources Tab" }
+        @{ @"kind": @"button", @"action": @"repotweaks-open-manager", @"title": @"📦 打开源标签页" }
     ];
 }
 
