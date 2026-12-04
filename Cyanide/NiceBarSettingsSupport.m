@@ -340,7 +340,7 @@ NSString *CyanideNiceBarSystemName(NSInteger item)
         case NiceBarLiteSystemFreeDisk: return @"Free disk";
         case NiceBarLiteSystemThermalState: return @"Thermal state";
     }
-    return @"System";
+    return @"系统";
 }
 
 NSString *CyanideNiceBarSystemDescription(NSInteger item)
