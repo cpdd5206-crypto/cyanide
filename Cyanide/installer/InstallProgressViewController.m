@@ -111,7 +111,7 @@
         [self.statusLabel.centerYAnchor  constraintEqualToAnchor:self.spinner.centerYAnchor],
     ]];
 
-    self.hideOrDoneButton = [[UIBarButtonItem alloc] initWithTitle:@"Hide"
+    self.hideOrDoneButton = [[UIBarButtonItem alloc] initWithTitle:@"隐藏"
                                                              style:UIBarButtonItemStylePlain
                                                             target:self
                                                             action:@selector(didTapDone)];
