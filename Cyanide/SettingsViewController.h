@@ -68,6 +68,10 @@ extern NSString * const kSettingsGravityLiteBouncePct;
 extern NSString * const kSettingsGravityLiteFrictionPct;
 extern NSString * const kSettingsGravityLiteResistancePct;
 
+extern NSString * const kSettingsVivoStyleEnabled;
+extern NSString * const kSettingsVivoStyleSensitivityPct;
+extern NSString * const kSettingsVivoStyleParallaxEnabled;
+
 extern NSString * const kSettingsStageStripEnabled;
 
 extern NSString * const kSettingsLocationSimLatitude;
