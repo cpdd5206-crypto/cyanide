@@ -23,6 +23,7 @@
 #import "tweaks/snowboardlite.h"
 #import "tweaks/livewp.h"
 #import "tweaks/gravitylite.h"
+#import "tweaks/vivostyle.h"
 #import "tweaks/appswitchergrid.h"
 #import "tweaks/hide_home_bar.h"
 #import "tweaks/QuickLoader.h"
@@ -993,6 +994,9 @@ NSString * const kSettingsGravityLiteBouncePct = @"GravityLiteBouncePct";
 NSString * const kSettingsGravityLiteFrictionPct = @"GravityLiteFrictionPct";
 NSString * const kSettingsGravityLiteResistancePct = @"GravityLiteResistancePct";
 NSString * const kSettingsGravityLiteAngularResistancePct = @"GravityLiteAngularResistancePct";
+NSString * const kSettingsVivoStyleEnabled = @"VivoStyleEnabled";
+NSString * const kSettingsVivoStyleSensitivityPct = @"VivoStyleSensitivityPct";
+NSString * const kSettingsVivoStyleParallaxEnabled = @"VivoStyleParallaxEnabled";
 
 NSString * const kSettingsStageStripEnabled = @"StageStripEnabled";
 
@@ -1082,6 +1086,9 @@ static volatile int g_gravitylite_start_worker_running = 0;
 static volatile int g_gravity_motion_stop_requested = 1;
 static volatile uint64_t g_gravity_motion_generation = 0;
 static CMMotionManager *g_gravity_motion_manager = nil;
+static volatile int g_vivostyle_motion_stop_requested = 1;
+static volatile uint64_t g_vivostyle_motion_generation = 0;
+static CMMotionManager *g_vivostyle_motion_manager = nil;
 static volatile int g_themer_live_running = 0;
 static volatile int g_themer_live_stop_requested = 0;
 static volatile int g_themer_repair_running = 0;
@@ -1166,6 +1173,69 @@ static void settings_stop_gravity_motion(void)
     [mm stopDeviceMotionUpdates];
     [mm stopAccelerometerUpdates];
     printf("[GRAVITY] Accelerometer stopped.\n");
+}
+
+static void settings_stop_vivostyle_motion(void)
+{
+    __sync_lock_test_and_set(&g_vivostyle_motion_stop_requested, 1);
+    __sync_add_and_fetch(&g_vivostyle_motion_generation, 1);
+    CMMotionManager *mm = g_vivostyle_motion_manager;
+    if (!mm) return;
+    g_vivostyle_motion_manager = nil;
+    [mm stopDeviceMotionUpdates];
+    [mm stopAccelerometerUpdates];
+    printf("[VIVOSTYLE] Accelerometer stopped.\n");
+}
+
+static BOOL settings_vivostyle_motion_can_remote_call(uint64_t generation,
+                                                      CMMotionManager *manager)
+{
+    return manager &&
+           manager == g_vivostyle_motion_manager &&
+           generation == g_vivostyle_motion_generation &&
+           g_vivostyle_motion_stop_requested == 0 &&
+           g_springboard_rc_ready != 0 &&
+           !settings_screen_locked_cached() &&
+           settings_screen_awake_cached() &&
+           !settings_cleanup_in_progress();
+}
+
+static void settings_start_vivostyle_motion(void)
+{
+    if (g_vivostyle_motion_manager) {
+        [g_vivostyle_motion_manager stopDeviceMotionUpdates];
+        [g_vivostyle_motion_manager stopAccelerometerUpdates];
+        g_vivostyle_motion_manager = nil;
+    }
+    CMMotionManager *mm = [[CMMotionManager alloc] init];
+    g_vivostyle_motion_manager = mm;
+    uint64_t generation = __sync_add_and_fetch(&g_vivostyle_motion_generation, 1);
+    __sync_lock_test_and_set(&g_vivostyle_motion_stop_requested, 0);
+    NSOperationQueue *q = [[NSOperationQueue alloc] init];
+    q.maxConcurrentOperationCount = 1;
+
+    if (mm.deviceMotionAvailable) {
+        mm.deviceMotionUpdateInterval = 0.05;
+        [mm startDeviceMotionUpdatesToQueue:q withHandler:^(CMDeviceMotion *motion, NSError *err) {
+            if (!motion || err || !settings_vivostyle_motion_can_remote_call(generation, mm)) return;
+            double tiltX = motion.gravity.x;
+            @synchronized (settings_rc_lock()) {
+                if (!settings_vivostyle_motion_can_remote_call(generation, mm)) return;
+                vivostyle_update_tilt_in_session(tiltX);
+            }
+        }];
+    } else {
+        mm.accelerometerUpdateInterval = 0.05;
+        [mm startAccelerometerUpdatesToQueue:q withHandler:^(CMAccelerometerData *data, NSError *err) {
+            if (!data || err || !settings_vivostyle_motion_can_remote_call(generation, mm)) return;
+            double tiltX = data.acceleration.x;
+            @synchronized (settings_rc_lock()) {
+                if (!settings_vivostyle_motion_can_remote_call(generation, mm)) return;
+                vivostyle_update_tilt_in_session(tiltX);
+            }
+        }];
+    }
+    printf("[VIVOSTYLE] Accelerometer active (tilt-X flipper)\n");
 }
 
 typedef void (*SettingsTweakRequestStopFunc)(void);
@@ -1271,6 +1341,18 @@ static bool settings_stop_gravitylite_registered(BOOL springboardWillDie)
     return gravitylite_stop_in_session();
 }
 
+static void settings_request_vivostyle_stop(void)
+{
+    settings_stop_vivostyle_motion();
+}
+
+static bool settings_stop_vivostyle_registered(BOOL springboardWillDie)
+{
+    (void)springboardWillDie;
+    settings_request_vivostyle_stop();
+    return vivostyle_stop_in_session();
+}
+
 static bool settings_stop_themer_registered(BOOL springboardWillDie)
 {
     (void)springboardWillDie;
@@ -1363,6 +1445,7 @@ static void settings_each_springboard_cleanup_entry(void (^block)(const Settings
         { kSettingsNotificationIslandEnabled, "Notification Island", settings_request_notificationisland_stop, settings_stop_notificationisland_registered, notificationisland_forget_remote_state, settings_notificationisland_running, YES, YES },
         { kSettingsAppSwitcherGridEnabled, "App Switcher Grid", NULL, settings_stop_appswitchergrid_registered, appswitchergrid_forget_remote_state, NULL, YES, YES },
         { kSettingsGravityLiteEnabled, "Gravity Lite", settings_request_gravitylite_stop, settings_stop_gravitylite_registered, gravitylite_forget_remote_state, NULL, YES, YES },
+        { kSettingsVivoStyleEnabled, "VivoStyle", settings_request_vivostyle_stop, settings_stop_vivostyle_registered, vivostyle_forget_remote_state, NULL, YES, YES },
         { kSettingsThemerEnabled, "Themer", settings_request_themer_stop, settings_stop_themer_registered, themer_forget_remote_state, settings_themer_running, YES, YES },
         { kSettingsSnowBoardLiteEnabled, "SnowBoard Lite", NULL, settings_stop_themer_registered, themer_forget_remote_state, NULL, YES, YES },
         { kSettingsLiveWPEnabled, "LiveWP", settings_request_livewp_stop, settings_stop_livewp_registered, livewp_forget_remote_state, settings_livewp_running, YES, YES },
@@ -3573,6 +3656,23 @@ static bool settings_apply_gravitylite_from_defaults_locked(NSUserDefaults *d)
     return gravitylite_apply_in_session(settings_gravitylite_config_from_defaults(d));
 }
 
+static VivoStyleConfig settings_vivostyle_config_from_defaults(NSUserDefaults *d)
+{
+    NSInteger sensitivityPct = [d integerForKey:kSettingsVivoStyleSensitivityPct];
+    if (sensitivityPct <= 0) sensitivityPct = 100;
+    VivoStyleConfig config = {
+        .sensitivity = (double)sensitivityPct / 100.0,
+        .parallax = [d boolForKey:kSettingsVivoStyleParallaxEnabled],
+    };
+    return config;
+}
+
+static bool settings_apply_vivostyle_from_defaults_locked(NSUserDefaults *d)
+{
+    if (![d boolForKey:kSettingsVivoStyleEnabled]) return false;
+    return vivostyle_apply_in_session(settings_vivostyle_config_from_defaults(d));
+}
+
 static double settings_fastlockx_lite_retry_interval(NSUserDefaults *d)
 {
     id raw = [d objectForKey:kSettingsFastLockXLiteRetryInterval];
@@ -5763,6 +5863,13 @@ static BOOL settings_key_is_gravitylite(NSString *key)
            [key isEqualToString:kSettingsGravityLiteAngularResistancePct];
 }
 
+static BOOL settings_key_is_vivostyle(NSString *key)
+{
+    return [key isEqualToString:kSettingsVivoStyleEnabled] ||
+           [key isEqualToString:kSettingsVivoStyleSensitivityPct] ||
+           [key isEqualToString:kSettingsVivoStyleParallaxEnabled];
+}
+
 static BOOL settings_key_is_location_sim(NSString *key)
 {
     return [key isEqualToString:kSettingsLocationSimEnabled] ||
@@ -6539,6 +6646,34 @@ static void settings_schedule_live_apply_for_key(NSString *key)
         return;
     }
 
+    if (settings_key_is_vivostyle(key)) {
+        if ([d boolForKey:kSettingsVivoStyleEnabled] && g_springboard_rc_ready) {
+            dispatch_async(dispatch_get_global_queue(0, 0), ^{
+                @synchronized (settings_rc_lock()) {
+                    if (settings_cleanup_in_progress() || !g_springboard_rc_ready) return;
+                    bool ok = settings_apply_vivostyle_from_defaults_locked(d);
+                    settings_mark_tweak_applied(kSettingsVivoStyleEnabled,
+                                                ok && [d boolForKey:kSettingsVivoStyleEnabled]);
+                    if (ok) settings_start_vivostyle_motion();
+                    printf("[SETTINGS] live VivoStyle apply result=%d\n", ok);
+                }
+                settings_notify_package_queue_changed_async();
+            });
+        } else if (![d boolForKey:kSettingsVivoStyleEnabled]) {
+            settings_stop_vivostyle_motion();
+            settings_mark_tweak_applied(kSettingsVivoStyleEnabled, NO);
+            settings_notify_package_queue_changed_async();
+            if (g_springboard_rc_ready) {
+                dispatch_async(dispatch_get_global_queue(0, 0), ^{
+                    @synchronized (settings_rc_lock()) {
+                        if (g_springboard_rc_ready) vivostyle_stop_in_session();
+                    }
+                });
+            }
+        }
+        return;
+    }
+
     if (settings_key_is_axonlite(key)) {
         if ([d boolForKey:kSettingsAxonLiteEnabled] && g_springboard_rc_ready) {
             dispatch_async(dispatch_get_global_queue(0, 0), ^{
@@ -6903,6 +7038,9 @@ void settings_register_defaults(void)
         kSettingsGravityLiteFrictionPct: @50,
         kSettingsGravityLiteResistancePct: @50,
         kSettingsGravityLiteAngularResistancePct: @0,
+        kSettingsVivoStyleEnabled: @NO,
+        kSettingsVivoStyleSensitivityPct: @100,
+        kSettingsVivoStyleParallaxEnabled: @YES,
 
         kSettingsStageStripEnabled: @NO,
 
@@ -7046,6 +7184,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
             BOOL layoutExtrasEnabled = [d boolForKey:kSettingsLayoutExtrasEnabled];
             BOOL stageStripEnabled = settings_stagestrip_install_allowed() && [d boolForKey:kSettingsStageStripEnabled];
             BOOL gravityLiteEnabled = [d boolForKey:kSettingsGravityLiteEnabled];
+            BOOL vivoStyleEnabled = [d boolForKey:kSettingsVivoStyleEnabled];
             BOOL runSBC = settings_enabled_tweak_should_run(d, kSettingsSBCEnabled, springBoardPendingOnly);
             BOOL runDarkTweaks = settings_dark_tweaks_should_run(d, springBoardPendingOnly);
             BOOL runStatBar = settings_enabled_tweak_should_run(d, kSettingsStatBarEnabled, springBoardPendingOnly);
@@ -7063,6 +7202,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
             BOOL runStageStrip = settings_stagestrip_install_allowed() && settings_enabled_tweak_should_run(d, kSettingsStageStripEnabled, springBoardPendingOnly);
             BOOL runFastLockXLite = settings_fastlockx_lite_install_allowed() && settings_enabled_tweak_should_run(d, kSettingsFastLockXLiteEnabled, springBoardPendingOnly);
             BOOL runGravityLite = settings_enabled_tweak_should_run(d, kSettingsGravityLiteEnabled, springBoardPendingOnly);
+            BOOL runVivoStyle = settings_enabled_tweak_should_run(d, kSettingsVivoStyleEnabled, springBoardPendingOnly);
             BOOL runQuickLoader = settings_enabled_tweak_should_run(d, kSettingsQuickLoaderEnabled, springBoardPendingOnly);
             BOOL runRepoTweaks = settings_enabled_tweak_should_run(d, kSettingsRepoTweaksEnabled, springBoardPendingOnly);
             BOOL stagePausesThemerLive = settings_themer_dynamic_updates_blocked_by_stage(d);
@@ -7070,7 +7210,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
                 settings_note_themer_stage_conflict(YES);
             }
             BOOL cleanupDisabledSpringBoardTweaks = settings_disabled_applied_springboard_cleanup_needed(d);
-            BOOL needsSpringBoardWork = runSBC || runDarkTweaks || runStatBar || runNSBar || runNiceBarLite || runRSSI || runAxonLite || runGravityLite || runLayoutExtras || runTypeBanner || runNotificationIsland || runAppSwitcherGrid || runThemer || runSnowBoardLite || runLiveWP || runStageStrip || runFastLockXLite || runQuickLoader || runRepoTweaks || cleanupDisabledSpringBoardTweaks;
+            BOOL needsSpringBoardWork = runSBC || runDarkTweaks || runStatBar || runNSBar || runNiceBarLite || runRSSI || runAxonLite || runGravityLite || runVivoStyle || runLayoutExtras || runTypeBanner || runNotificationIsland || runAppSwitcherGrid || runThemer || runSnowBoardLite || runLiveWP || runStageStrip || runFastLockXLite || runQuickLoader || runRepoTweaks || cleanupDisabledSpringBoardTweaks;
             BOOL runSandboxEscape = [d boolForKey:kSettingsRunSandboxEscape] && (!pendingOnly || needsSpringBoardWork);
             // TypeBanner prewarms its hidden SpringBoard window during Apply
             // and reuses the open SpringBoard session for text-only updates.
@@ -7100,6 +7240,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
             if (runRSSI) total++;
             if (runAxonLite) total++;
             if (runGravityLite) total++;
+            if (runVivoStyle) total++;
             if (runTypeBanner) total++;
             if (runNotificationIsland) total++;
             if (runAppSwitcherGrid) total++;
@@ -7123,6 +7264,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
             if (runNotificationIsland) [enabledTweaks addObject:@"notification-island"];
             if (runAppSwitcherGrid) [enabledTweaks addObject:@"app-switcher-grid"];
             if (runGravityLite) [enabledTweaks addObject:[NSString stringWithFormat:@"gravity(%ld%%)", (long)[d integerForKey:kSettingsGravityLiteMagnitudePct]]];
+            if (runVivoStyle) [enabledTweaks addObject:@"vivostyle"];
             if (runPowercuff) [enabledTweaks addObject:[NSString stringWithFormat:@"power(%@)", [d stringForKey:kSettingsPowercuffLevel] ?: @"nominal"]];
             if (runDarkTweaks) [enabledTweaks addObject:@"dark"];
             if (runThemer) [enabledTweaks addObject:@"themer"];
@@ -7154,6 +7296,7 @@ static void settings_run_actions_internal(BOOL pendingOnly)
                 if (!themerEnabled && !snowboardLiteEnabled) g_themer_live_stop_requested = 1;
                 if (!liveWPEnabled) g_livewp_live_stop_requested = 1;
                 if (!gravityLiteEnabled) settings_request_gravitylite_stop();
+                if (!vivoStyleEnabled) settings_request_vivostyle_stop();
                 if (!stageStripEnabled) settings_request_stagestrip_stop();
                 log_user("[DONE] No pending runtime changes to apply.\n");
                 runSucceeded = YES;
@@ -7358,6 +7501,31 @@ static void settings_run_actions_internal(BOOL pendingOnly)
                         __sync_lock_test_and_set(&g_gravitylite_background_armed, 0);
                         settings_stop_gravity_motion();
                         gravitylite_stop_in_session();
+                    }
+
+                    if (runVivoStyle) {
+                        settings_progress(&step, total, "Starting VivoStyle wallpaper");
+                        log_user("[VIVOSTYLE] Preparing wallpaper layers...\n");
+                        settings_stop_vivostyle_motion();
+                        vivostyle_stop_in_session();
+                        VivoStyleConfig vsConfig = settings_vivostyle_config_from_defaults(d);
+                        bool ok = vivostyle_apply_in_session(vsConfig);
+                        settings_mark_tweak_applied(kSettingsVivoStyleEnabled,
+                                                    ok && [d boolForKey:kSettingsVivoStyleEnabled]);
+                        if (ok) {
+                            log_user("[VIVOSTYLE] Starting tilt sensor feed...\n");
+                            settings_start_vivostyle_motion();
+                            log_user("[OK] VivoStyle active.\n");
+                            cyanide_upload_log_milestone(@"vivostyle-applied");
+                        } else {
+                            log_user("[WARN] VivoStyle did not start cleanly.\n");
+                            cyanide_upload_log_milestone(@"vivostyle-warning");
+                            runHadBlockingFailure = YES;
+                            runCompletionMessage = @"VivoStyle did not start cleanly.";
+                        }
+                    } else if (!vivoStyleEnabled) {
+                        settings_stop_vivostyle_motion();
+                        vivostyle_stop_in_session();
                     }
 
                     if (runStatBar) {
@@ -7694,6 +7862,7 @@ typedef NS_ENUM(NSInteger, SettingsSection) {
     SectionLiveWP,
     SectionLocationSim,
     SectionGravityLite,
+    SectionVivoStyle,
     SectionAppSwitcherGrid,
     SectionIPADecryptor,
     SectionFastLockXLite,
@@ -8716,6 +8885,23 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     ];
 }
 
+- (NSArray<NSDictionary *> *)vivoStyleRows
+{
+    return @[
+        @{ @"kind": @"slider",
+           @"key": kSettingsVivoStyleSensitivityPct,
+           @"title": @"Sensitivity",
+           @"min": @50,
+           @"max": @200,
+           @"step": @5,
+           @"unit": @"%",
+           @"default": @100 },
+        @{ @"kind": @"toggle",
+           @"key": kSettingsVivoStyleParallaxEnabled,
+           @"title": @"Parallax (vivo style)" },
+    ];
+}
+
 - (NSArray<NSDictionary *> *)locationSimRows
 {
     NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
@@ -9042,6 +9228,9 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         [out addObject:@{@"title": @"Friction",     @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteFrictionPct]]}];
         [out addObject:@{@"title": @"Resistance",   @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteResistancePct]]}];
         [out addObject:@{@"title": @"Spin resist.", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsGravityLiteAngularResistancePct]]}];
+    } else if (section == SectionVivoStyle) {
+        [out addObject:@{@"title": @"Sensitivity", @"value": [NSString stringWithFormat:@"%ld%%", (long)[d integerForKey:kSettingsVivoStyleSensitivityPct]]}];
+        [out addObject:@{@"title": @"Parallax",    @"value": [d boolForKey:kSettingsVivoStyleParallaxEnabled] ? @"On" : @"Off"}];
     }
     return out;
 }
@@ -9068,6 +9257,7 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
         case SectionAppSwitcherGrid: return self.appSwitcherGridRows;
         case SectionFastLockXLite: return settings_fastlockx_lite_install_allowed() ? self.fastLockXLiteRows : @[];
         case SectionGravityLite: return self.gravityLiteRows;
+        case SectionVivoStyle: return self.vivoStyleRows;
         case SectionLocationSim: return self.locationSimRows;
         case SectionIPADecryptor: return self.ipaDecryptorRows;
         case SectionSnowBoardLite: return self.snowboardLiteRows;
@@ -9290,6 +9480,9 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
     }
     if (s == SectionAppSwitcherGrid) {
         return @"Runtime patch. It changes SpringBoard's app switcher style in memory, writes no system files, and a respring restores stock. Unsupported builds may glitch the app switcher or crash SpringBoard.";
+    }
+    if (s == SectionVivoStyle) {
+        return @"Gyro-driven flip-card wallpaper (vivo OriginOS style). Drop photos into Documents/VivoStyleImages (via Files or the in-app file manager), then run Apply. Tilt the phone left/right to crossfade between wallpapers with optional parallax.";
     }
     if (s == SectionGravityLite) {
         return @"RemoteCall-only core port of Julio Verne's Gravity. Run applies UIDynamicAnimator gravity, collision, bounce, friction, optional dock physics, and accelerometer steering to SpringBoard icon snapshots. It can restore the icon layout or fire a manual explosion pulse while the SpringBoard session is active.\n\nNot included in this core port: Activator/Home-button hooks, drag gestures, automatic shake effects, and preference-daemon notifications.";
