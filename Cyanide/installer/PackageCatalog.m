@@ -126,6 +126,7 @@ static const NSInteger kSecIPADecryptor     = 23;
 static const NSInteger kSecFastLockXLite    = 24;
 static const NSInteger kSecQuickLoader      = 25;
 static const NSInteger kSecRepoTweaks       = 26;
+static const NSInteger kSecVivoStyle        = 27;
 
 + (NSArray<Package *> *)allPackages
 {
@@ -414,6 +415,20 @@ static const NSInteger kSecRepoTweaks       = 26;
         appSwitcherGrid.settingsSection = kSecAppSwitcherGrid;
         appSwitcherGrid.unstableWarning = @"Beta: patches SpringBoard runtime methods in memory. Respring restores stock, but unsupported builds may glitch the app switcher or crash SpringBoard. Re-run after any respring.";
 
+        Package *vivoStyle = [[Package alloc] initWithIdentifier:@"com.darksword.vivostyle"
+                                           name:@"VivoStyle"
+                               shortDescription:@"Gyro flip-card lock-screen wallpaper"
+                                longDescription:@"vivo OriginOS-style gyro-driven flip-card wallpaper. Reads photos from Documents/VivoStyleImages and crossfades between them as you tilt the phone left/right, with optional parallax.\n\nDrop photos into Documents/VivoStyleImages (via Files or the in-app file manager) before applying, then tune sensitivity and parallax in Settings."
+                                        version:@"1.0"
+                                         author:@"zeroxjf"
+                                       category:@"Lock Screen"
+                                     symbolName:@"photo.on.rectangle.angled"
+                                           kind:PackageInstallKindToggle
+                                     enabledKey:kSettingsVivoStyleEnabled
+                                          isNew:YES];
+        vivoStyle.settingsSection = kSecVivoStyle;
+        vivoStyle.unstableWarning = @"Beta: RemoteCall-only gyro wallpaper. Respring restores the stock wallpaper. Make sure photos are in Documents/VivoStyleImages first, otherwise nothing will render.";
+
         Package *quickLoader = [[Package alloc] initWithIdentifier:@"com.darksword.quickloader"
                                            name:@"QuickLoader"
                                shortDescription:@"Executes custom .js code"
@@ -517,6 +532,7 @@ static const NSInteger kSecRepoTweaks       = 26;
             sbc,
             layoutExtras,
             gravityLite,
+            vivoStyle,
             powercuff,
 
             disableAppLibrary,
