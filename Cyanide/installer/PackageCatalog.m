@@ -153,7 +153,7 @@ static const NSInteger kSecVivoStyle        = 27;
             @"In development — install is disabled because this tweak does not work yet. The code is left in the app/source tree for anyone who wants to pick it up.";
 
         Package *statBar = [[Package alloc] initWithIdentifier:@"com.darksword.statbar"
-                                           name:@"StatBar"
+                                           name:@"状态栏信息"
                                shortDescription:@"电池温度 + 空闲内存悬浮窗"
                                 longDescription:@"Installs an overlay window in SpringBoard that shows live battery temperature and free RAM next to the system status bar. Refresh timing is adjustable so you can trade live updates for battery life.\n\nConfigure units, visible metrics, and refresh speed in the Settings tab."
                                         version:version
@@ -166,7 +166,7 @@ static const NSInteger kSecVivoStyle        = 27;
         statBar.settingsSection = kSecStatBar;
 
         Package *nsBar = [[Package alloc] initWithIdentifier:@"com.darksword.nsbar"
-                                           name:@"NSBar"
+                                           name:@"状态栏网速"
                                shortDescription:@"状态栏网速悬浮窗"
                                 longDescription:@"Displays real-time download and upload speed in a compact SpringBoard status-bar overlay. Pick its corner or center position in Settings.\n\nPorted from d1y/cyanide-ios."
                                         version:version
@@ -179,7 +179,7 @@ static const NSInteger kSecVivoStyle        = 27;
         nsBar.settingsSection = kSecNSBar;
 
         Package *niceBarLite = [[Package alloc] initWithIdentifier:@"com.darksword.nicebarlite"
-                                           name:@"NiceBar Lite"
+                                           name:@"状态栏文字标签"
                                shortDescription:@"NiceBar 风格状态标签"
                                 longDescription:@"Adds configurable text labels around the status bar. Slots can show custom text, date/time formats, and system values such as battery, memory, network speed, uptime, IP address, disk space, thermal state, and traffic counters.\n\nPorted from d1y/cyanide-ios."
                                         version:version
@@ -193,7 +193,7 @@ static const NSInteger kSecVivoStyle        = 27;
 
 #if CYANIDE_EXPERIMENTAL_TWEAKS_AVAILABLE
         Package *signal = [[Package alloc] initWithIdentifier:@"com.darksword.rssidisplay"
-                                           name:@"Signal Readouts"
+                                           name:@"信号显示"
                                shortDescription:@"蜂窝 RSRP dBm、WiFi 信号格数"
                                 longDescription:@"Replaces the signal-strength glyphs in the status bar with live numeric readouts: RSRP in dBm for cellular, and the active bar count for WiFi. Updates roughly once per second.\n\nToggle WiFi-only or cellular-only in the Settings tab."
                                         version:version
@@ -209,7 +209,7 @@ static const NSInteger kSecVivoStyle        = 27;
 #endif
 
         Package *sbc = [[Package alloc] initWithIdentifier:@"com.darksword.sbcustomizer"
-                                           name:@"SBCustomizer"
+                                           name:@"主屏幕布局定制"
                                shortDescription:@"自定义程序坞数量和主屏网格"
                                 longDescription:@"Customizes the dock icon count and the home screen icon grid (columns and rows). Optionally hides icon labels.\n\nAdjust the per-axis counts and the label-hide switch in the Settings tab."
                                         version:version
@@ -222,7 +222,7 @@ static const NSInteger kSecVivoStyle        = 27;
         sbc.settingsSection = kSecSBC;
 
         Package *powercuff = [[Package alloc] initWithIdentifier:@"com.darksword.powercuff"
-                                           name:@"Powercuff"
+                                           name:@"性能降频"
                                shortDescription:@"降低 CPU/GPU 热压力（降频）"
                                 longDescription:@"Drives thermalmonitord with synthetic thermal pressure to underclock the CPU and GPU. Useful for cooling-sensitive workloads or extending runtime under load. Effects persist until reboot.\n\nNominal is the daily-use default. Light, Moderate, and Heavy intentionally underclock the CPU more, so lag and slower app launches mean it is working as intended. Those levels can be too slow for comfortable day-to-day use, especially on older devices.\n\nPick a level in the Settings tab."
                                         version:version
@@ -235,7 +235,7 @@ static const NSInteger kSecVivoStyle        = 27;
         powercuff.settingsSection = kSecPowercuff;
 
         Package *axon = [[Package alloc] initWithIdentifier:@"com.darksword.axonlite"
-                                           name:@"Axon Lite"
+                                           name:@"通知分组"
                                shortDescription:@"按应用分组通知中心请求"
                                 longDescription:@"Groups visible Notification Center requests by app in a SpringBoard overlay and filters duplicates while Cyanide keeps the RemoteCall session alive.\n\nNo extra configuration."
                                         version:version
@@ -249,7 +249,7 @@ static const NSInteger kSecVivoStyle        = 27;
 
 #if CYANIDE_EXPERIMENTAL_TWEAKS_AVAILABLE
         Package *typeBanner = [[Package alloc] initWithIdentifier:@"com.darksword.typebanner"
-                                           name:@"TypeBanner"
+                                           name:@"输入状态横幅"
                                shortDescription:@"灵动岛下方的 iMessage 输入横幅"
                                 longDescription:@"Port of TypeMillennium. Shows a pill banner just below the Dynamic Island when imagent reports an active iMessage typing indicator.\n\nNo extra configuration."
                                         version:version
@@ -264,7 +264,7 @@ static const NSInteger kSecVivoStyle        = 27;
         typeBanner.unstableWarning = @"⚠️ In development only — install is disabled because this does not work yet. Keeps an original-thread imagent RemoteCall session for live polling and may miss indicators or destabilize SpringBoard.";
 
         Package *notificationIsland = [[Package alloc] initWithIdentifier:@"com.darksword.notificationisland"
-                                           name:@"Notification Island"
+                                           name:@"灵动岛通知"
                                shortDescription:@"将来电横幅镜像到灵动岛"
                                 longDescription:@"Experimental Dynamic Island notification route. Watches SpringBoard's active banner request over the shared RemoteCall session, then mirrors the title/body into Cyanide's ActivityKit Live Activity.\n\nNo extra configuration."
                                         version:version
@@ -279,7 +279,7 @@ static const NSInteger kSecVivoStyle        = 27;
         notificationIsland.unstableWarning = @"⚠️ In development only — install is disabled because this does not work yet. Polls SpringBoard notification state over RemoteCall and may miss banners, duplicate activity updates, or destabilize SpringBoard.";
 
         Package *ipaDecryptor = [[Package alloc] initWithIdentifier:@"com.darksword.ipadecryptor"
-                                           name:@"IPA Decryptor"
+                                           name:@"IPA 解密器"
                                shortDescription:@"解密已安装的 App Store 应用包"
                                 longDescription:@"In-development local IPA decryptor. Select an installed user app or paste an App Store link, resolve it to a bundle ID, sign in for an App Store download token, fetch the encrypted IPA to Documents, probe FairPlay encryption metadata, then run the decrypt pipeline.\n\nCurrent build wires app discovery, App Store link resolution, sign-in, encrypted IPA fetching, and encryption probing first. SINF/iTunesMetadata patching, decrypted page dumping, and rebuilding the Payload IPA are being added behind this same settings tool."
                                         version:version
@@ -294,7 +294,7 @@ static const NSInteger kSecVivoStyle        = 27;
         ipaDecryptor.unstableWarning = @"⚠️ In development only — install is disabled because this does not work yet. Encrypted IPA download is experimental. SINF/iTunesMetadata patching, task-port dump, and IPA writer stages are not finished yet.";
 
         Package *stageStrip = [[Package alloc] initWithIdentifier:@"com.darksword.stagestrip"
-                                           name:@"Dynamic Stage Lite"
+                                           name:@"台前调度"
                                shortDescription:@"iPad 风格双浮动应用窗口"
                                 longDescription:
             @"Run two apps as floating, resizable windows on top of SpringBoard.\n\n"
@@ -321,7 +321,7 @@ static const NSInteger kSecVivoStyle        = 27;
 #endif
 
         Package *locationSim = [[Package alloc] initWithIdentifier:@"com.darksword.locationsim"
-                                           name:@"Location Simulator"
+                                           name:@"位置模拟器"
                                shortDescription:@"CoreLocation 静态点位模拟"
                                 longDescription:@"Spoofs the device's GPS location via Apple's CLSimulationManager. Requires Apple Maps installed and set up — Maps is the RemoteCall host process that drives the simulation.\n\nThis is a manual tool, not an installable package. Open Controls, choose a target, then use Simulate Current Target or Restore Real Location. Each run opens the activity log and marks completion when the request returns. Reset may take a few minutes and may require a reboot plus extra wait time.\n\nSettings exposes the current target plus altitude and accuracy. v1 is static-point only; route playback and alternate daemon hosts are next.\n\nNot all apps respect the simulated location. Apps that use their own location validation or additional signals may ignore it.\n\nCredits: kolbicz provided the GPS spoofer RemoteCall/CLSimulationManager prototype this is based on. ezzuldinSt's LSpoof provided the app-side CLLocationManager spoofing, picker, bookmarks, and route-simulation reference.\n\nSystem-behavior warning: simulated locations can affect more than maps. Features tied to location, including time zone, date/time behavior, weather, automation, reminders, and service checks, may behave unexpectedly. Only use this if you know what you're doing.\n\nLegal and service-use note: simulated locations may violate app terms, platform rules, game rules, ride-share or delivery policies, or local law depending on how they are used. Use only where you have permission. You are responsible for your use and apply or restore this tweak at your own risk."
                                         version:version
@@ -350,7 +350,7 @@ static const NSInteger kSecVivoStyle        = 27;
         snowboardLite.unstableWarning = @"Preview: import or select a SnowBoard Lite theme before applying.";
 
         Package *liveWP = [[Package alloc] initWithIdentifier:@"com.darksword.livewp"
-                                           name:@"LiveWP"
+                                           name:@"动态壁纸"
                                shortDescription:@"主屏和锁屏视频壁纸"
                                 longDescription:@"Plays a selected MP4/MOV/M4V video behind SpringBoard's home and lock screen windows while Cyanide keeps the RemoteCall session alive.\n\nPorted from d1y/cyanide-ios."
                                         version:version
@@ -363,7 +363,7 @@ static const NSInteger kSecVivoStyle        = 27;
         liveWP.settingsSection = kSecLiveWP;
 
         Package *layoutExtras = [[Package alloc] initWithIdentifier:@"com.darksword.layoutextras"
-                                           name:@"Home Layout Extras"
+                                           name:@"主屏幕布局扩展"
                                shortDescription:@"额外的桌面/程序坞边距和逐图标缩放"
                                 longDescription:@"Adds extra padding around the home grid and the dock, and scales icons up or down. Stacks on top of SBCustomizer.\n\nDial in left/right/top/bottom padding for the home screen, horizontal padding for the dock, and home/dock icon scale in the Settings tab. Defaults match stock (zero padding, 100% scale).\n\nApplied at Run; not persisted across respring.\n\niOS 18: mutates the SBIconController layout configuration directly (upstream kolbicz path).\niOS 26: walks the live SBIconListView/SBIconView hierarchy and adjusts frames + iconImageInfo per icon (the iOS 26 layout class is read-only). One-shot at Run on iOS 26 — rotation/page swipe may force iOS 26's auto-layout to re-fit, so re-Run if that happens."
                                         version:version
@@ -382,7 +382,7 @@ static const NSInteger kSecVivoStyle        = 27;
         }
 
         Package *gravityLite = [[Package alloc] initWithIdentifier:@"com.darksword.gravitylite"
-                                           name:@"Gravity Lite"
+                                           name:@"图标重力"
                                shortDescription:@"让主屏图标带物理下落"
                                 longDescription:@"Core RemoteCall-only port of Julio Verne's classic Gravity tweak for iOS 26. Applies UIDynamicAnimator gravity, collision bounds, bounce, friction, resistance, optional dock physics, accelerometer steering, shake pulses, restore, and an explosion pulse to the currently visible SpringBoard icon views.\n\nThis is not a full Substrate-style port. Activator/Home-button hooks, drag gestures, and preference-daemon notifications are intentionally left out. Use Settings to tune the core physics and the Restore button to reset the layout."
                                         version:version
@@ -402,7 +402,7 @@ static const NSInteger kSecVivoStyle        = 27;
         ];
 
         Package *appSwitcherGrid = [[Package alloc] initWithIdentifier:@"com.darksword.appswitchergrid"
-                                           name:@"App Switcher Grid"
+                                           name:@"应用切换器网格"
                                shortDescription:@"网格风格应用切换器"
                                 longDescription:@"Applies a runtime SpringBoard method patch that makes the app switcher use grid/deck style.\n\nThis does not write system files. A respring restores the stock app switcher. If you respring after Hide Home Bar, run App Switcher Grid again because respring resets this live SpringBoard patch.\n\nPorted from d1y/cyanide-ios."
                                         version:version
@@ -430,7 +430,7 @@ static const NSInteger kSecVivoStyle        = 27;
         vivoStyle.unstableWarning = @"Beta: RemoteCall-only gyro wallpaper. Respring restores the stock wallpaper. Make sure photos are in Documents/VivoStyleImages first, otherwise nothing will render.";
 
         Package *quickLoader = [[Package alloc] initWithIdentifier:@"com.darksword.quickloader"
-                                           name:@"QuickLoader"
+                                           name:@"脚本加载器"
                                shortDescription:@"执行自定义 .js 代码"
                                 longDescription:@"Select a local JavaScript file from Files, configure any declared parameters, and run it through Cyanide's SpringBoard RemoteCall bridge.\n\nOnly run scripts you trust. JavaScript tweaks can send private SpringBoard messages and destabilize the device if the script is buggy."
                                         version:@"1.0"
@@ -445,7 +445,7 @@ static const NSInteger kSecVivoStyle        = 27;
 
 #if CYANIDE_EXPERIMENTAL_TWEAKS_AVAILABLE
         Package *fastLockXLite = [[Package alloc] initWithIdentifier:@"com.darksword.fastlockx-lite"
-                                           name:@"FastLockX Lite"
+                                           name:@"快速解锁"
                                shortDescription:@"Face ID 重试 + 解锁控制"
                                 longDescription:@"RemoteCall-only port of the usable FastLockX primitives recovered from the iOS 15 tweak by Artem Kasper.\n\nCredits: original FastLockX by Artem Kasper; Cyanide FastLockX Lite port by zeroxjf.\n\nIt can pulse SpringBoard's biometric retry path, ask the iOS 26 biometric coordinator to start a Mesa/Face ID unlock, and send the original Lock Screen unlock request as a fallback. Installing it through Apply Tweaks keeps those retry/unlock requests armed with SpringBoard timers so pickup-to-unlock can work after Cyanide closes. The pulse loop pauses again after unlock.\n\nUse Disable, Clean Up, or a respring to stop the timers."
                                         version:version
@@ -460,7 +460,7 @@ static const NSInteger kSecVivoStyle        = 27;
 #endif
 
         Package *nanoRegistry = [[Package alloc] initWithIdentifier:@"com.darksword.nanoregistry"
-                                           name:@"Watch Pairing Override"
+                                           name:@"手表配对覆盖"
                                shortDescription:@"配对较新手表或复活旧手表"
                                 longDescription:@"Changes the watchOS pairing range saved on this iPhone.\n\nMost people should use watchOS Range 99/23/10/6 in Settings, then apply the override. These are pairing protocol generations, not Apple Watch model numbers. 99 raises the watchOS pairing ceiling. 23 keeps the generation-23 setup protocol accepted. 10 and 6 leave the legacy chip and multi-watch floors at their normal values.\n\nApple Watch Ultra 3 cannot pair on iOS versions below 26 at this time.\n\nSystem-file warning: this modifies the local NanoRegistry compatibility-index MobileAsset and saves a .cyanide.bak backup beside the original file. Pairing-asset edits can fail, partially apply, require a respring or reboot to settle, or leave pairing state inconsistent. You apply or remove this override at your own risk.\n\nRespring or reboot after installing or removing the override before trying to pair."
                                         version:version
@@ -474,7 +474,7 @@ static const NSInteger kSecVivoStyle        = 27;
         nanoRegistry.unstableWarning = @"Warning: modifies a local NanoRegistry MobileAsset. Cyanide saves a .cyanide.bak backup beside the original, but system-file edits can fail or require a respring/reboot. Apply or remove this override at your own risk.";
 
         Package *callRecordingSound = [[Package alloc] initWithIdentifier:@"com.darksword.callrecording-sound"
-                                           name:@"Call Recording Sound"
+                                           name:@"通话录音提示音"
                                shortDescription:@"静音通话录音开始/结束提示音"
                                 longDescription:@"Replaces the CallServices StartDisclosureWithTone and StopDisclosure audio files with Cyanide's bundled silent payloads.\n\nCredits: YangJiiii (@duongduong0908) for the EnsWilde and Disable Call Recording BookRestore reference tools. @Little_34306 is credited by the original projects for the Disable Call Recording concept. Cyanide port, KRW-backed implementation, and generated replacement silent audio assets by zeroxjf.\n\nSystem-file warning: this modifies files under /var/mobile/Library/CallServices/Greetings/default. Cyanide backs up the first originals into its app container, but system file replacement can fail, partially apply, or require a respring/reboot to settle.\n\nLegal note: call-recording disclosure sounds may exist to satisfy consent, notification, or privacy-law requirements in some places. You are responsible for understanding and following the laws that apply to you.\n\nThis port does not use the old Books/BookRestore/sparserestore path. Cyanide runs KRW, unlocks local /private/var write access, then writes directly to the CallServices files.\n\nUse Restore Original Sounds to write Cyanide's backups back when present. You apply or restore this tweak at your own risk."
                                         version:version
@@ -488,7 +488,7 @@ static const NSInteger kSecVivoStyle        = 27;
         callRecordingSound.unstableWarning = @"Beta: persistent CallServices system-file replacement. Disclosure sounds may be legally required where you live; you are responsible for your use and apply this at your own risk. Use Restore Original Sounds before removing Cyanide if you want Cyanide's backups written back.";
 
         Package *hideHomeBar = [[Package alloc] initWithIdentifier:@"com.darksword.hide-home-bar"
-                                           name:@"Hide Home Bar"
+                                           name:@"主屏幕横条"
                                shortDescription:@"隐藏底部主屏幕指示条"
                                 longDescription:@"Zeros the first page of /System/Library/PrivateFrameworks/MaterialKit.framework/Assets.car using Cyanide's stable file-page zero path, which hides the bottom home indicator after SpringBoard reloads assets.\n\nRun Hide Home Bar by itself, then respring so SpringBoard refreshes the asset cache. To bring the home indicator back, choose Restore Home Bar and respring again. Other live SpringBoard tweaks, such as App Switcher Grid, should be applied in a separate run after the respring.\n\nCredits: C4ndyF1sh/ZeroCalories for the Home Bar target and jailbreakdotparty/dirtyZero for the original page-zeroing idea. Cyanide port by zeroxjf."
                                         version:version
@@ -501,7 +501,7 @@ static const NSInteger kSecVivoStyle        = 27;
         hideHomeBar.unstableWarning = @"Beta: system asset page zeroing. Run by itself, then respring after hiding. To restore the home indicator, choose Restore Home Bar and respring.";
 
         Package *otaBlock = [[Package alloc] initWithIdentifier:@"com.darksword.ota-block"
-                                           name:@"OTA Updates"
+                                           name:@"OTA 更新"
                                shortDescription:@"启用或停用 OTA 系统更新"
                                 longDescription:@"Disables or enables the launchd jobs responsible for over-the-air system updates by editing disabled.plist. State persists across reboots.\n\nSystem-file warning: this edits /private/var/db/com.apple.xpc.launchd/disabled.plist. Incorrect or partial writes can affect launchd job state across boot. You disable or re-enable OTA updates at your own risk.\n\nNo Run/Apply step required for this package. Use Disable to block OTA updates, or Enable to restore them."
                                         version:version
@@ -514,7 +514,7 @@ static const NSInteger kSecVivoStyle        = 27;
         otaBlock.unstableWarning = @"Warning: persistent system-file edit. This package modifies launchd disabled.plist to change OTA job state across reboot. Disable or re-enable OTA updates at your own risk.";
 
         Package *disableAppLibrary = [[Package alloc] initWithIdentifier:@"com.darksword.disable-app-library"
-                                           name:@"Disable App Library"
+                                           name:@"移除资源库"
                                shortDescription:@"移除 App 资源库页面"
                                 longDescription:@"Removes the App Library page that sits past your last home-screen page. Swiping past the last page becomes a no-op."
                                         version:version
@@ -538,7 +538,7 @@ static const NSInteger kSecVivoStyle        = 27;
             disableAppLibrary,
 
             [[Package alloc] initWithIdentifier:@"com.darksword.disable-icon-flyin"
-                                           name:@"Disable Icon Fly-In"
+                                           name:@"关闭图标弹入动画"
                                shortDescription:@"跳过图标弹簧动画"
                                 longDescription:@"Skips the spring animation that plays when home screen icons appear after unlock or app switch. Icons just appear in their final position."
                                         version:version
@@ -550,7 +550,7 @@ static const NSInteger kSecVivoStyle        = 27;
                                           isNew:NO],
 
             [[Package alloc] initWithIdentifier:@"com.darksword.zero-wake-animation"
-                                           name:@"Zero Wake Animation"
+                                           name:@"亮屏动画"
                                shortDescription:@"唤醒时瞬间亮屏"
                                 longDescription:@"Removes the fade-in animation when waking the display. The screen pops on at full brightness immediately."
                                         version:version
@@ -562,7 +562,7 @@ static const NSInteger kSecVivoStyle        = 27;
                                           isNew:NO],
 
             [[Package alloc] initWithIdentifier:@"com.darksword.zero-backlight-fade"
-                                           name:@"Zero Backlight Fade"
+                                           name:@"背光即时切换"
                                shortDescription:@"即时锁定/解锁背光"
                                 longDescription:@"Cuts the backlight fade duration to zero so the display switches on or off instantly on lock and unlock."
                                         version:version
@@ -574,7 +574,7 @@ static const NSInteger kSecVivoStyle        = 27;
                                           isNew:NO],
 
             [[Package alloc] initWithIdentifier:@"com.darksword.double-tap-to-lock"
-                                           name:@"Double-Tap to Lock"
+                                           name:@"双击锁定"
                                shortDescription:@"双击壁纸锁屏"
                                 longDescription:@"Double-tap an empty area of the wallpaper to lock the device. No more reaching for the side button."
                                         version:version
@@ -587,7 +587,7 @@ static const NSInteger kSecVivoStyle        = 27;
 
             ({
                 Package *drag = [[Package alloc] initWithIdentifier:@"com.darksword.drag-coefficient"
-                                                               name:@"Drag Coefficient"
+                                                               name:@"动画速率"
                                                    shortDescription:@"自定义桌面动画速度倍率"
                                                     longDescription:@"Overrides _UIAnimationDragCoefficient in SpringBoard to make all UIKit spring animations faster or slower.\n\nSet the coefficient in the Drag Coefficient settings panel. 50% = 0.50× (2× faster), 25% = 0.25× (4× faster), 100% = stock.\n\nImported from kolbicz/DarkSword-Tweaks."
                                                             version:version
