@@ -25,6 +25,19 @@ jobs:
       - name: Make build script executable
         run: chmod +x ./scripts/build.sh
 
+      - name: Verify source localization
+        run: |
+          echo "=== git HEAD ==="
+          git log --oneline -3
+          echo "=== MainTabBarController.m 中文检查 ==="
+          grep -c "首页" Cyanide/installer/MainTabBarController.m || echo "无 首页"
+          echo "=== SettingsViewController.m 中文检查 ==="
+          grep -c "灵敏度" Cyanide/SettingsViewController.m || echo "无 灵敏度"
+          echo "=== PackageCatalog.m 中文检查 ==="
+          grep -c "状态栏" Cyanide/installer/PackageCatalog.m || echo "无 状态栏"
+          echo "=== storyboard 中文检查 ==="
+          grep -c "设置" Cyanide/Base.lproj/Main.storyboard || echo "无 设置"
+
       - name: Compile Cyanide (Unsigned)
         run: ./scripts/build.sh
 
