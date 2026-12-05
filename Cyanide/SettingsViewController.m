@@ -275,9 +275,9 @@ static NSArray<NSDictionary *> *settings_repotweaks_tweaks_for_url(NSString *rep
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    if (section == 0) return CYSectionHeaderView(@"Tweak Infos");
-    if (section == 1) return CYSectionHeaderView(@"Tweak Status");
-    return CYSectionHeaderView(@"Personalization Options");
+    if (section == 0) return CYSectionHeaderView(@"插件信息");
+    if (section == 1) return CYSectionHeaderView(@"插件状态");
+    return CYSectionHeaderView(@"个性化选项");
 }
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section { return 46.0; }
 
@@ -7989,9 +7989,9 @@ static _CyanideMailDelegate *_cyanide_mail_delegate(void) {
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
 {
     switch (section) {
-        case 0: return CYSectionHeaderView(@"Folder Theme");
-        case 1: return CYSectionHeaderView(@"Plist Theme");
-        case 2: return CYSectionHeaderView(@"Files");
+        case 0: return CYSectionHeaderView(@"文件夹主题");
+        case 1: return CYSectionHeaderView(@"Plist 主题");
+        case 2: return CYSectionHeaderView(@"文件");
         default: return nil;
     }
 }
