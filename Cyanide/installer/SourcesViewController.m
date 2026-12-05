@@ -384,7 +384,7 @@ static UIColor *category_color(NSString *cat)
             UINavigationController *nav = [vc isKindOfClass:UINavigationController.class] ? (UINavigationController *)vc : nil;
             if (!nav) return;
             [nav popToRootViewControllerAnimated:NO];
-            SettingsViewController *ql = [[SettingsViewController alloc] initWithUnderlyingSection:25 bundleTitle:@"QuickLoader"];
+            SettingsViewController *ql = [[SettingsViewController alloc] initWithUnderlyingSection:25 bundleTitle:@"脚本加载器"];
             ql.quickLoaderStandalone = YES;
             [nav pushViewController:ql animated:NO];
             tab.selectedIndex = i;
@@ -583,10 +583,10 @@ static UIColor *category_color(NSString *cat)
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
 {
-    if (section == SourcesSectionRepos) return self.urls.count > 0 ? CYSectionHeaderView(@"Repositories") : nil;
-    if (section == SourcesSectionQuickLoader) return CYSectionHeaderView(@"QuickLoader");
-    if (section == SourcesSectionCategories) return self.categories.count > 0 ? CYSectionHeaderView(@"Categories") : nil;
-    return CYSectionHeaderView(@"Developer");
+    if (section == SourcesSectionRepos) return self.urls.count > 0 ? CYSectionHeaderView(@"软件源") : nil;
+    if (section == SourcesSectionQuickLoader) return CYSectionHeaderView(@"脚本加载器");
+    if (section == SourcesSectionCategories) return self.categories.count > 0 ? CYSectionHeaderView(@"分类") : nil;
+    return CYSectionHeaderView(@"开发者");
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
