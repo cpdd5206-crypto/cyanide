@@ -561,7 +561,7 @@ static const CGFloat kMargin = 20.0;
             UINavigationController *nav = [vc isKindOfClass:UINavigationController.class] ? (UINavigationController *)vc : nil;
             if (!nav) return;
             [nav popToRootViewControllerAnimated:NO];
-            SettingsViewController *ql = [[SettingsViewController alloc] initWithUnderlyingSection:25 bundleTitle:@"QuickLoader"];
+            SettingsViewController *ql = [[SettingsViewController alloc] initWithUnderlyingSection:25 bundleTitle:@"脚本加载器"];
             ql.quickLoaderStandalone = YES;
             [nav pushViewController:ql animated:NO];
             tab.selectedIndex = i;
